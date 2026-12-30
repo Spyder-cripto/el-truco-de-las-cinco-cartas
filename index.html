@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El truco de las cinco cartas</title>
+<meta name="description" content="Cinco cartas: el ayudante esconde una y enseña las otras cuatro. El mago siempre adivina la escondida. Descubre cómo lo hacen.">
+<meta name="theme-color" content="#a9e4ff">
+<meta property="og:title" content="El truco de las cinco cartas">
+<meta property="og:description" content="El mago siempre adivina la carta escondida. ¿Descubrirás cómo lo hace?">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://spyder-cripto.github.io/el-truco-de-las-cinco-cartas/preview.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20fill%3D%22%237fd4ff%22%20d%3D%22M0%200h16v16H0z%22%2F%3E%3Cpath%20fill%3D%22%232b1b4d%22%20d%3D%22M5%200h7v7H5z%22%2F%3E%3Cpath%20fill%3D%22%23fffdf6%22%20d%3D%22M6%201h5v6H6z%22%2F%3E%3Cpath%20fill%3D%22%23e8324a%22%20d%3D%22M7%202h3v2H7zM8%204h1v2H8z%22%2F%3E%3Cpath%20fill%3D%22%232b1b4d%22%20d%3D%22M1%207h14v3H1zM3%2010h10v5H3z%22%2F%3E%3Cpath%20fill%3D%22%23ff4d8d%22%20d%3D%22M3%2010h10v2H3z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Press+Start+2P&display=swap">
+<style>
+:root{--t:#2b1b4d;--rosa:#ff4d8d;--amar:#ffd21a;--verde:#35c759;--azul:#3f74ff;--cian:#18bfd0;--nar:#ff8f1f;--mor:#a855f7;--papel:#fff6dc}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Nunito','Trebuchet MS',sans-serif;font-weight:600;color:var(--t);font-variant-ligatures:none;min-height:100vh;padding:14px 12px 40px;
+  background:linear-gradient(transparent 0 calc(100% - 3px),rgba(255,255,255,.34) 0) 0 0/100% 48px,linear-gradient(160deg,#a9e4ff 0,#d9c8ff 25%,#ffc6dd 50%,#ffe39a 75%,#c4f3c4 100%) fixed}
+button{font:inherit;font-weight:900;font-variant-ligatures:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+[hidden]{display:none!important}
+header,main{width:min(100%,760px);margin:0 auto}
+.fino{font-size:13px;color:#5b4b80}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+h1{font:400 clamp(12px,3.7vw,26px)/1.3 'Press Start 2P',monospace;display:flex;flex-wrap:wrap;gap:.1em .75em}
+h1 span{display:inline-flex}
+h1 b{font-weight:400;-webkit-text-stroke:.34em var(--t);paint-order:stroke fill}
+.utiles{display:flex;gap:10px;flex:none}
+.px{position:relative;background:var(--f,#fff);margin:3px;box-shadow:0 -3px var(--t),0 3px var(--t),-3px 0 var(--t),3px 0 var(--t);padding:10px 12px}
+.px:not(:disabled):active{transform:translateY(2px)}
+.px.chico{width:38px;height:38px;padding:0;display:grid;place-items:center}
+.tarjeta{background:#fff;margin:14px 4px 0;padding:12px;box-shadow:0 -4px var(--t),0 4px var(--t),-4px 0 var(--t),4px 0 var(--t)}
+.gana{text-align:center;padding:4px 0 2px}
+.gana h3{font:400 clamp(15px,4.6vw,22px)/1.4 'Press Start 2P',monospace;color:#c2185b}
+.gana p{font-size:17px;font-weight:800;margin:6px 0;line-height:1.35}
+.gana .estrellas{font-size:38px;line-height:1;letter-spacing:4px;color:#ffb300;-webkit-text-stroke:2px var(--t);paint-order:stroke fill}
+.gana .estrellas i{font-style:normal;color:#e6def2}
+.gana .bot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.gana .bot button:first-child{--f:#ffd21a}
+.est{color:#c97a00}
+#niveles h3{font-size:15px;font-weight:900;margin-bottom:6px}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.grupo{background:var(--c);padding:10px}
+.grupo div{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.grupo button{position:relative;height:40px;background:#fff;font-size:16px;font-weight:900;padding:0}
+.grupo button.act{outline:3px solid var(--t);outline-offset:-3px}
+.grupo button.ok{background:var(--k)}
+.grupo button::after{content:attr(data-e);position:absolute;left:0;right:0;bottom:1px;font-size:9px;letter-spacing:1px;line-height:1}
+.grupo button.ok{padding-bottom:9px}
+.como summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.como summary::-webkit-details-marker{display:none}
+.como summary::before{content:"";border:9px solid transparent;border-left:12px solid var(--rosa);border-right:0;transition:transform .15s}
+.como[open] summary::before{transform:rotate(90deg)}
+.como h2{font-size:20px;font-weight:900;line-height:1.2}
+.como h3{font-size:16px;font-weight:900;margin:18px 0 8px}
+.como p,.como li{line-height:1.42;max-width:78ch}
+.como>p{margin-top:10px}
+.como ol,.como ul{padding-left:22px;display:grid;gap:8px}
+#cuento{min-height:4.3em;margin:12px auto 8px;text-align:center;text-wrap:balance}
+.pasos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#bJugar{--f:#ffd21a;display:block;margin:18px auto 6px;padding:11px 26px;font-size:17px}
+.extra{display:flex;gap:10px;margin-top:14px}
+.extra button{flex:1;min-height:50px;line-height:1.15}
+#bAyuda{--f:#ffd21a;width:auto;padding:0 12px;font-size:15px;white-space:nowrap}
+.papel{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:40}
+.chicos{display:flex;gap:4px;margin-top:8px}
+.chicos button{flex:1 1 0;min-width:0;min-height:44px;padding:3px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:16px;line-height:1.05;background:#f4f0ff}
+.chicos button span{font-size:12px;font-weight:800}
+#bPaso{--f:#9bf0a6}
+.grupo h3 small{font-weight:700;font-size:11.5px;display:block;line-height:1.2}
+
+#bDia{--f:#ffb3d1}#bAzar{--f:#c9b8ff}#bDia.act{outline:3px solid var(--t)}
+.rotulo{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.rotulo h2{font-size:18px;font-weight:900;line-height:1.2}
+#cuenta{font-weight:900;font-size:15px;font-variant-numeric:tabular-nums;margin-left:auto}
+.senales{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.senales:empty{display:none}
+.senales span{font-size:13px;font-weight:900;line-height:1.2;padding:3px 8px;background:var(--c,#eee8fb);white-space:nowrap}
+.encargo{margin-top:4px}
+.marco{margin:14px auto 0;width:max-content;max-width:100%;box-shadow:0 -4px var(--t),0 4px var(--t),-4px 0 var(--t),4px 0 var(--t);background:#ffd21a}
+.msg{min-height:2.7em;margin:7px 0 0;font-size:15px;line-height:1.3;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center}
+.msg>span{display:block;text-wrap:balance}
+.msg .px{padding:4px 10px;font-size:14px;margin:4px 6px;--f:#ffd21a}
+.chicos button:nth-child(1){background:#f4f0ff}.chicos button:nth-child(2){background:#ffeef4}.chicos button:nth-child(3){background:#fff6cf}
+@media (max-width:560px){.utiles{gap:6px}header{gap:6px;margin-bottom:8px}h1{gap:.1em .6em;min-width:0;font-size:12px}#bAyuda{white-space:normal;width:74px;padding:0 4px;font-size:12px;line-height:1.05}.demo{padding:10px 8px}body{padding:10px 8px 30px}.tarjeta{padding:8px;margin-top:12px}.encargo{margin-top:4px}.rotulo h2{font-size:16px}#cuenta{font-size:14px}.msg{font-size:14px;line-height:1.25;min-height:2.7em;margin-top:5px}.grupos{grid-template-columns:1fr}.marco{margin-top:12px}.senales span{font-size:12px;padding:2px 6px}}
+.como p+ul{margin-top:8px}
+
+.msg.mal{color:#b3134f}.msg.pista{color:#5a2fb4}
+.marco{line-height:0}
+#mandos .chicos{margin-top:14px}
+
+img{image-rendering:pixelated}
+#sala{image-rendering:pixelated;display:block}
+.marco{background:#ffd21a}
+#cuaderno{padding-bottom:10px}
+#cuaderno h3,#mesa h3{font-size:14px;font-weight:900;line-height:1.2;margin:0 0 7px;text-align:center}
+#mesa{--w:76px}
+#mesa h3+div+h3,#mesa .palos{margin-top:12px}#mesa h3:not(:first-child){margin-top:14px}
+.ejs{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:center}
+.ej{display:flex;align-items:center;gap:2px;background:#f4f0ff;padding:4px}
+.ej.nueva{background:#fff0a0}
+.ej .m{width:28px;height:auto;display:block}.ej .d{width:28px;display:block}
+.ej i{font-style:normal;font-size:14px;line-height:1;color:var(--rosa);padding:0 1px}
+#bOtra{display:block;margin:10px auto 3px;padding:7px 14px;font-size:14px;--f:#c9f7d0}#bOtra small{font-weight:700}
+.vista{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.c{width:var(--w,76px);height:auto;display:block;user-select:none;-webkit-user-select:none}
+.palos{display:flex;gap:4px}
+.palos button{flex:1 1 0;min-width:0;padding:5px 2px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}
+.palos img{width:27px;height:27px}
+.palos .act,.tipo .act{--f:#fff0a0;outline:3px solid var(--t);outline-offset:-3px}
+.valores,.dados{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px auto 0;max-width:calc(6*(var(--m,40px) + 12px))}
+.valores button,.dados button{padding:3px;line-height:0;background:#eee8fb}
+.valores .m{width:var(--m,40px);height:auto}.dados .d{width:var(--m,40px);height:auto}
+.valores button.act,.dados button.act{background:var(--rosa)}
+.valores button:disabled{opacity:.25}
+.px.gordo{display:block;margin:14px auto 4px;padding:11px 22px;font-size:17px;--f:#ffd21a;min-width:min(100%,250px)}
+.huecos{display:grid;gap:8px;justify-content:center;grid-template-columns:repeat(4,max-content)}
+.huecos.v3{grid-template-columns:repeat(3,max-content)}
+.hueco{position:relative;width:var(--w);aspect-ratio:38/58;background:repeating-linear-gradient(45deg,#f1ecff 0 6px,#e6defb 6px 12px);outline:2px dashed #a493d6;outline-offset:-2px}
+.hueco small{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:900;color:#a493d6}
+.k{display:block;padding:0;line-height:0;touch-action:none;cursor:grab;position:relative}
+.k:disabled{opacity:1}
+.k.va{opacity:.3}
+.k.fantasma{position:fixed;z-index:60;pointer-events:none;margin:0}.k.fantasma .c{width:100%}
+.hueco.fijo::after{content:"";position:absolute;left:50%;top:4px;width:10px;height:10px;margin-left:-5px;background:#c9ced9;box-shadow:0 -2px var(--t),0 2px var(--t),-2px 0 var(--t),2px 0 var(--t),inset 3px 3px #fff}
+.hueco.bien{outline:4px solid #35c759;outline-offset:0}.hueco.mal{outline:4px solid #ff3b5c;outline-offset:0}
+.bandeja{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:calc(var(--w)*1.1);align-items:center;background:#f4f0ff;padding:8px 4px}
+.k.dicha::after{content:"✔";position:absolute;right:-5px;top:-7px;width:24px;height:24px;line-height:24px;text-align:center;font-size:15px;background:#35c759;color:#fff}
+.regla{background:#fff8dc;padding:8px 10px;font-size:14.5px;line-height:1.4}
+.regla summary{font-weight:900;cursor:pointer}.regla p{margin-top:6px}.aviso{font-weight:800;color:#b3134f}
+.tabla{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;justify-content:center}
+.tabla>span{display:flex;align-items:flex-end;gap:6px;background:#fff;padding:5px 7px;box-shadow:inset 0 0 0 2px var(--t)}
+.barras{display:flex;align-items:flex-end;gap:2px;height:18px}.barras b{width:6px;background:var(--mor)}
+.tabla em{font-style:normal;font-weight:900;font-size:17px;line-height:1}
+.asi{text-align:left;background:#fff8dc;padding:9px 11px;font-size:14.5px;line-height:1.4;margin-top:8px}
+.demo{display:flex;flex-direction:column;align-items:center;background:#f4f0ff;padding:12px}
+#ejemplo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:118px;--w:76px}#ejemplo i{font-style:normal;font-size:24px;color:var(--rosa)}.chis{font-size:30px}
+#cCasa{--w:57px;margin-top:12px}#cCasa .bot,.tipo{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}#cCasa .bot button,.tipo button{font-size:14px;padding:8px 12px}#cCasa h3{text-align:center}
+.vacio{width:var(--w);aspect-ratio:38/58;display:grid;place-items:center;font-weight:900;font-size:20px;color:#a493d6;background:#f4f0ff;outline:2px dashed #a493d6;outline-offset:-2px}
+.dice{text-align:center;font-size:18px;font-weight:800;margin:14px auto 10px!important}.dice b{font-size:23px;color:#c2185b}
+.fina{margin-top:10px;background:#fff8dc;padding:8px 10px;font-size:14.5px;line-height:1.4}.fina summary{font-weight:900;font-size:15px}.como .fina summary::before{display:none}
+#cuaderno.conregla{padding-bottom:12px}
+@media (max-width:899px) and (max-width:639px),(max-width:899px) and (orientation:portrait){.arriba{display:flex;flex-direction:column}#cuaderno.conregla{order:1}}
+@media (max-width:560px){#cuaderno h3,#mesa h3{font-size:13.5px;margin-bottom:6px}.ej .m,.ej .d{width:28.5px}.ejs{gap:5px 6px}.ej{padding:3px;gap:1px}.ej i{font-size:12px;padding:0}}
+@media (max-width:345px){.ej .m,.ej .d{width:24px}}
+@media (min-width:900px){header,main{width:min(100%,1080px)}.arriba{display:grid;grid-template-columns:var(--izq,50%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px}.marco{grid-row:1/3;grid-column:1;margin:4px;align-self:start}.encargo{grid-column:2;grid-row:1}#cuaderno{grid-column:1;grid-row:3;align-self:start}#juego{grid-column:2;grid-row:2/4;align-self:start}.msg{font-size:17px}.ej .m,.ej .d{width:38px}.ej{gap:3px;padding:5px}}
+@media (max-width:899px) and (min-width:640px) and (orientation:landscape){.arriba{display:grid;grid-template-columns:var(--izq,50%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px}.marco{grid-row:1/3;grid-column:1;margin:4px;align-self:start}.encargo{grid-column:2;grid-row:1}#cuaderno{grid-column:1;grid-row:3;align-self:start}#juego{grid-column:2;grid-row:2/4;align-self:start}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo" aria-label="El truco de las cinco cartas"></h1>
+  <div class="utiles">
+    <button id="bSon" class="px chico"></button>
+    <button id="bAyuda" class="px chico">¿Cómo se juega?</button>
+  </div>
+</header>
+<main>
+  <div class="arriba">
+    <section class="tarjeta encargo" aria-label="La función">
+      <div class="rotulo"><h2 id="nombre"></h2><p id="cuenta"></p></div>
+      <div class="senales" id="senales"></div>
+      <p id="msg" class="msg" aria-live="polite"></p>
+    </section>
+    <div class="marco"><canvas id="sala" role="img" aria-label="El teatro: el mago, la mesa con el sombrero y el conejo ayudante"></canvas></div>
+    <section class="tarjeta" id="cuaderno" aria-label="Funciones anteriores"></section>
+    <section class="tarjeta" id="juego" aria-label="La mesa">
+      <div id="mesa"></div>
+      <div id="mandos"><div class="chicos"><button id="bRep">⟲<span>Empezar</span></button><button id="bPista">💡<span>Pista</span></button></div></div>
+      <div id="gana" class="gana" hidden></div>
+    </section>
+  </div>
+  <details class="tarjeta como" id="como">
+    <summary><h2>Cómo se juega</h2></summary>
+    <p>El público elige unas cartas. El ayudante, que es un conejo, <b>esconde una en el sombrero y enseña las demás</b>. El mago las mira y dice cuál es la escondida. Acierta siempre, y sin trampas: las cartas que se ven, y el orden en que están, son un mensaje.</p>
+    <h3>Un ejemplo, paso a paso</h3>
+    <div class="demo"><div id="ejemplo"></div><p id="cuento" aria-live="polite"></p><div class="pasos"><button id="bPaso" class="px">Siguiente ▶</button></div></div>
+    <h3>Los cuatro salones</h3>
+    <ol>
+      <li><b>El desván.</b> Eres el mago. Mira las <b>funciones anteriores</b>, donde ya se sabe qué había en el sombrero, y descubre el código. Luego elige la carta escondida de la función de hoy. Con tres aciertos, ganas. Cada función añade una pieza, y con todas sale el gran truco.</li>
+      <li><b>Magos rivales.</b> Lo mismo, pero cada mago tiene su propio código.</li>
+      <li><b>Ahora, el ayudante.</b> Eres el conejo. Pon en la mesa las cuatro cartas que quieres enseñar, en orden; las que sobran se quedan en el sombrero. Si el mensaje está bien, el mago acierta. Cuando hay dos o tres en el sombrero, tiene que adivinarlas todas <b>con las mismas cuatro cartas</b>, cambiando solo el orden.</li>
+      <li><b>La fila encantada.</b> Coloca todas las cartas en fila de modo que cada cuatro seguidas anuncien la que viene detrás. En las dos primeras son cada tres.</li>
+    </ol>
+    <h3>Lo que conviene saber</h3>
+    <ul>
+      <li>El 10 es la sota, el 11 el caballo y el 12 el rey.</li>
+      <li>Los números van en círculo, como en un reloj: tras el más alto viene el 1.</li>
+      <li>Los palos también tienen orden: oros, copas, espadas y bastos.</li>
+      <li>En algunas funciones el conejo pone cartas <b>del revés</b>. Se ven boca abajo y con el papel morado.</li>
+      <li>En el ayudante y en la fila, toca una carta para ponerla en el primer hueco, o arrástrala al que quieras. Toca una colocada para devolverla.</li>
+      <li>Si necesitas más ejemplos, pulsa «Ver otra función». No quita estrellas.</li>
+    </ul>
+    <h3>Estrellas</h3>
+    <p>Tres sin fallos, dos con uno o dos fallos y una con más. Con pistas, dos como mucho.</p>
+    <p class="fino">El truco lo ideó el matemático William Fitch Cheney. Lo contó Gabriel Uzquiano en <i>Investigación y Ciencia</i> con baraja española. Los magos rivales, los puzles y los dibujos son nuevos. Los códigos del desván y de los rivales están comprobados con todas las manos posibles: no fallan nunca.</p>
+    <button id="bJugar" class="px">¡A jugar!</button>
+  </details>
+  <section class="tarjeta" id="niveles" aria-label="Funciones"></section>
+  <details class="tarjeta como" id="casa">
+    <summary><h2>📱 Haz el truco en casa</h2></summary>
+    <p>Con una baraja de verdad, tú haces de ayudante y <b>esta página hace de mago</b>. Alguien elige cinco cartas. Tú escondes una y marcas aquí las otras cuatro, en el orden del truco. La página dirá cuál falta.</p>
+    <details class="fina"><summary>Cómo preparo las cartas (cuenta el truco)</summary>
+      <p>Entre cinco cartas siempre hay dos del mismo palo. Esconde una y enseña la otra la primera, de modo que de la que enseñas a la escondida haya de 1 a 6 pasos hacia delante. Con baraja de 40, tras el 7 viene la sota.</p>
+      <div id="reglaCasa"></div>
+    </details>
+    <div id="cCasa"></div>
+  </details>
+</main>
+<script>
+/* Reglas. Una carta es palo*12 + (número-1), de 0 a 47; en un mensaje, +48 si se enseña del revés.
+   Un código sabe leer un mensaje (las cartas enseñadas, en orden) y dice cuál es la escondida; null si el mensaje no vale. */
+const Motor = (() => {
+  const PALOS = ['oros', 'copas', 'espadas', 'bastos'], V = (c) => c % 48 % 12, P = (c) => Math.floor(c % 48 / 12), R = (c) => (c > 47 ? 1 : 0), K = (c) => c % 48;
+  const cual = (v) => ['as', '2', '3', '4', '5', '6', '7', '8', '9', 'sota', 'caballo', 'rey'][v], nombre = (c) => cual(V(c)) + ' de ' + PALOS[P(c)], articulo = (c) => 'el ' + nombre(c), con = (c) => (V(c) === 9 ? 'la ' : 'el ') + nombre(c);
+  /* orden de la baraja: por número y, a igual número, oros, copas, espadas, bastos */
+  const alto = (c) => V(c) * 4 + P(c);
+  /* qué número dicen tres cartas (o dos): baja-media-alta 1 … alta-media-baja 6 */
+  function cuenta(l, f = alto) { const a = l.map(f); if (a.length === 2) return a[0] < a[1] ? 1 : 2; return a.filter((x) => x < a[0]).length * 2 + (a[1] < a[2] ? 1 : 2); }
+  const anda = (c, d, m = 12) => P(c) * 12 + ((V(c) + d) % m + m) % m, rectas = (l) => l.every((c) => !R(c)), baraja = (palos, n) => { const l = []; for (let p = 0; p < palos; p++) for (let v = 0; v < n; v++) l.push(p * 12 + v); return l; }, TODA = baraja(4, 12);
+  const COD = {
+    par: { ve: 1, mazo: baraja(1, 3), lee: ([a]) => (R(a) ? null : anda(a, 1, 3)) },
+    reves5: { ve: 1, mazo: baraja(1, 5), gira: true, lee: ([a]) => anda(a, 1 + R(a), 5) },
+    tres10: { ve: 2, mazo: baraja(2, 5), gira: true, lee: ([a, b]) => (R(a) ? null : anda(a, 1 + R(b), 5)) },
+    cuatro15: { ve: 3, mazo: baraja(3, 5), lee: (l) => (rectas(l) ? anda(l[0], cuenta(l.slice(1)), 5) : null) },
+    dado: { ve: 3, mazo: TODA, dado: true, lee: (l) => (rectas(l) ? cuenta(l) : null) },
+    gran: { ve: 4, mazo: TODA, lee: (l) => (rectas(l) ? anda(l[0], cuenta(l.slice(1))) : null) },
+    soplon: { ve: 4, mazo: TODA, gira: true, lee: (l) => { const g = l.filter(R); return g.length === 1 ? anda(g[0], cuenta(l.filter((c) => !R(c)))) : null; } },
+    ultimo: { ve: 4, mazo: TODA, lee: (l) => (rectas(l) ? anda(l[3], -cuenta(l.slice(0, 3))) : null) },
+    reves: { ve: 4, mazo: TODA, gira: true, lee: (l) => { const d = R(l[1]) + 2 * R(l[2]) + 4 * R(l[3]); return R(l[0]) || !d ? null : anda(l[0], d); } },
+    palos: { ve: 4, mazo: TODA, lee: (l) => (rectas(l) ? anda(l[0], cuenta(l.slice(1), K)) : null) },
+    rueda: { ve: 4, mazo: TODA, gira: true, lee: (l) => { const d = R(l[0]) + 2 * R(l[1]) + 4 * R(l[2]) + 8 * R(l[3]); return d ? (K(l[0]) + d) % 48 : null; } },
+    suma: { ve: 4, mazo: TODA, lee: (l) => { if (!rectas(l)) return null; const q = (l.reduce((s, c) => s + V(c) + 1, 0) + 3) % 4; return anda(l[q], cuenta(l.filter((_, i) => i !== q))); } }
+  };
+  const permuta = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => permuta([...l.slice(0, i), ...l.slice(i + 1)]).map((r) => [x, ...r])));
+  /* todas las maneras de contar una mano: [mensaje, escondida] */
+  function mensajes(cod, mano) {
+    const C = COD[cod], o = []; for (const h of C.dado ? [-1] : mano) for (const p of permuta(mano.filter((c) => c !== h))) for (let b = 0; b < (C.gira ? 1 << C.ve : 1); b++) { const m = p.map((c, i) => c + (b >> i & 1 ? 48 : 0)), x = C.lee(m); if (x !== null && (C.dado || x === h)) o.push([m, x]); } return o;
+  }
+  /* la fila: cada carta, desde la «ve+1», tiene que ser la que anuncian las de antes. Devuelve la primera que falla, o -1 */
+  function falla(cod, fila) { const k = COD[cod].ve; for (let i = k; i < fila.length; i++) if (COD[cod].lee(fila.slice(i - k, i)) !== fila[i]) return i; return -1; }
+  function filas(cod, cartas) { const k = COD[cod].ve, o = [], n = cartas.length; (function v(l) { if (l.length === k) { const f = l.slice(), q = new Set(cartas.filter((c) => !l.includes(c))); while (f.length < n) { const x = COD[cod].lee(f.slice(-k)); if (!q.delete(x)) return; f.push(x); } o.push(f); return; } for (const c of cartas) if (!l.includes(c)) v([...l, c]); })([]); return o; }
+  /* el ayudante: qué cuatro cartas sirven para anunciar todas las demás. {cuatro, ordenes:{escondida:[mensajes]}}; clavo = [hueco, carta] o null */
+  function mesas(cod, cartas, clavo) {
+    const k = COD[cod].ve, o = [], elige = (i, l) => { if (l.length === k) { if (clavo && !l.includes(clavo[1])) return; const resto = cartas.filter((c) => !l.includes(c)), d = {}; for (const p of permuta(l)) { if (clavo && p[clavo[0]] !== clavo[1]) continue; const x = COD[cod].lee(p); if (resto.includes(x)) (d[x] = d[x] || []).push(p); } o.push({ cuatro: l, ordenes: d, vale: resto.every((c) => d[c]) }); return; } for (let j = i; j < cartas.length; j++) elige(j + 1, [...l, cartas[j]]); }; elige(0, []); return o;
+  }
+  /* el gran truco con una baraja de verdad: de 48 cartas o de 40 (sin ochos ni nueves) */
+  const DE40 = [0, 1, 2, 3, 4, 5, 6, 9, 10, 11]; function casa(l, de40) { if (!de40) return COD.gran.lee(l); const i = DE40.indexOf(V(l[0])); return i < 0 ? null : P(l[0]) * 12 + DE40[(i + cuenta(l.slice(1))) % 10]; }
+  return { DE40, casa, PALOS, V, P, R, K, nombre, con, cual, alto, cuenta, anda, COD, TODA, permuta, mensajes, falla, filas, mesas };
+})();
+if (typeof module !== 'undefined') module.exports = Motor;
+</script>
+<script>
+/* Lo escribe elegir.js. Cartas: palo*12 + número-1; +48 si va del revés. */
+const NIVELES = {"grupos":[{"nombre":"El desván","lema":"Descubre el truco por piezas","fondo":"#ffe1ec","tono":"#ffb3d1","niveles":[{"nombre":"Una carta","tipo":"mago","cod":"reves5","ej":[[48],[3],[4]],"mas":[[1],[2]],"pre":[[52],[51],[0],[49],[50]],"aciertos":3,"nota":"Mira las funciones de ayer: ¿qué tiene que ver la carta enseñada con la escondida?"},{"nombre":"Dos cartas","tipo":"mago","cod":"tres10","ej":[[12,63],[2,0],[2,12],[4,16]],"mas":[[15,48],[13,2],[15,1],[3,13]],"pre":[[2,64],[16,49],[1,16],[0,15],[15,52],[0,60],[14,61],[12,4],[14,50],[12,2],[4,63],[2,1],[1,61],[1,3]],"aciertos":3,"nota":"Ahora enseñan dos. Cada una tiene su trabajo."},{"nombre":"Tres cartas","tipo":"mago","cod":"cuatro15","ej":[[1,15,26],[1,16,24],[27,0,16],[2,16,26]],"mas":[[12,0,25],[0,15,1],[26,27,14],[15,26,3]],"pre":[[1,14,28],[25,13,0],[15,1,26],[27,0,14],[1,24,12],[1,26,27],[4,26,14],[4,24,1],[24,14,3],[0,16,24],[16,2,24],[25,3,14],[25,4,14],[16,15,24]],"aciertos":3,"nota":"Aquí no hay cartas del revés. Lo que habla es el orden."},{"nombre":"El dado","tipo":"mago","cod":"dado","ej":[[29,18,19],[40,29,14],[25,17,5],[31,0,46]],"mas":[[11,19,37],[35,47,9],[27,22,11],[4,38,33]],"pre":[[47,20,46],[47,10,36],[46,14,35],[1,34,23],[1,22,20],[7,10,17],[43,31,21],[30,11,38],[11,10,18],[31,2,7],[42,21,19],[6,20,11],[0,7,28],[16,0,9]],"aciertos":3,"nota":"En el sombrero hay un dado. Con tres cartas le dicen qué número ha salido."},{"nombre":"El gran truco","tipo":"mago","cod":"gran","ej":[[17,35,32,38],[28,27,12,20],[29,39,28,18],[25,39,43,17]],"mas":[[38,24,14,15],[43,12,42,3],[2,1,39,26],[38,40,14,6]],"pre":[[15,6,17,25],[6,27,17,21],[17,41,28,7],[41,7,26,22],[25,37,2,16],[3,14,39,30],[29,44,22,15],[6,41,0,45],[25,38,3,22],[20,34,39,35],[17,41,15,26],[7,29,32,4],[40,11,18,33],[13,1,32,16]],"aciertos":3,"nota":"Cinco cartas de toda la baraja: una al sombrero y cuatro a la vista."},{"nombre":"Función de gala","tipo":"mago","cod":"gran","ej":[[20,26,35,19],[15,46,47,8]],"mas":[[15,38,29,3],[29,44,22,4],[15,10,1,4],[0,16,7,41]],"pre":[[46,0,18,25],[34,42,6,46],[46,7,24,28],[35,41,13,40],[45,9,13,26],[33,40,12,29],[22,4,42,37],[2,36,12,23],[35,0,39,3],[10,43,45,36],[10,42,35,18],[20,28,9,27],[8,19,23,28],[23,20,22,21],[45,17,29,4],[45,35,33,9]],"aciertos":4,"nota":"El mismo truco, con las manos más traicioneras. Hacen falta cuatro aciertos."}]},{"nombre":"Magos rivales","lema":"Cada uno tiene su código","fondo":"#fff1bd","tono":"#ffd766","niveles":[{"nombre":"El Gran Anselmo","tipo":"mago","cod":"soplon","ej":[[19,3,22,49],[20,35,85,26],[60,0,26,27],[23,7,80,38]],"mas":[[16,51,31,35],[8,37,61,46],[39,37,32,67],[43,66,19,24]],"pre":[[5,29,1,84],[86,18,16,29],[89,25,47,18],[7,43,76,12],[8,43,60,27],[7,10,66,8],[9,39,91,13],[17,41,30,54],[25,1,45,70],[90,33,9,5],[17,57,12,10],[8,43,80,7],[14,18,34,87],[52,38,31,13]],"aciertos":3,"nota":"Anselmo no usa tu código. Descubre el suyo."},{"nombre":"Madame Zoraida","tipo":"mago","cod":"ultimo","ej":[[38,4,40,24],[20,35,23,11],[25,43,1,24],[18,4,37,26]],"mas":[[29,28,13,39],[12,5,39,23],[31,1,7,23],[33,3,11,15]],"pre":[[39,31,5,15],[30,33,14,8],[29,3,15,9],[16,0,44,43],[12,2,36,24],[44,9,46,11],[12,41,44,26],[46,36,15,4],[29,10,47,6],[29,40,2,23],[4,6,41,26],[47,23,19,18],[42,33,45,17],[9,34,26,19]],"aciertos":3,"nota":"A Zoraida le gusta llevar la contraria."},{"nombre":"Don Fermín","tipo":"mago","cod":"reves","ej":[[34,7,75,14],[11,89,79,10],[8,13,51,60],[8,2,24,91],[29,42,22,60]],"mas":[[33,15,8,80],[23,35,29,53],[31,71,47,52],[0,73,18,41]],"pre":[[19,24,53,87],[18,27,56,28],[38,9,64,33],[47,28,77,5],[28,63,21,35],[43,25,57,18],[18,52,43,90],[47,52,60,80],[17,20,64,41],[42,40,79,2],[30,63,89,50],[23,90,81,55],[18,89,54,46],[21,39,23,78]],"aciertos":3,"nota":"Fermín y su ayudante hacen cuentas con las manos."},{"nombre":"La Dama Violeta","tipo":"mago","cod":"palos","ej":[[27,0,40,17],[35,14,37,9],[12,47,34,7],[7,32,8,18],[7,13,20,6]],"mas":[[18,16,35,2],[5,46,42,4],[10,35,19,40],[18,41,30,23]],"pre":[[43,8,24,27],[17,12,7,29],[15,10,40,39],[36,34,11,23],[11,35,10,3],[33,17,46,22],[10,23,16,2],[38,13,30,0],[26,29,33,14],[24,0,21,20],[23,30,43,41],[37,0,7,9],[12,8,0,36],[25,36,20,12]],"aciertos":3,"nota":"Casi parece el gran truco. Casi."},{"nombre":"El Conde Rufino","tipo":"mago","cod":"rueda","ej":[[44,16,65,85],[9,41,46,79],[64,79,93,36],[85,95,46,17],[29,83,26,27]],"mas":[[13,31,45,78],[90,37,77,25],[88,73,90,46],[90,39,37,14]],"pre":[[33,4,76,27],[95,43,48,15],[75,56,64,3],[14,89,87,27],[38,1,69,61],[47,58,25,0],[19,49,23,53],[79,42,81,6],[66,83,94,64],[25,57,22,72],[50,34,95,68],[45,61,71,18],[8,64,19,28],[79,41,85,28]],"aciertos":3,"nota":"Al Conde el palo no siempre le cuadra."},{"nombre":"El Profesor Nicanor","tipo":"mago","cod":"suma","ej":[[28,22,3,16],[43,9,15,44],[12,31,46,5],[45,4,0,32],[46,44,31,2],[19,26,40,3]],"mas":[[8,37,19,13],[36,22,31,9],[21,41,36,35],[28,36,5,21]],"pre":[[8,45,9,20],[33,11,3,19],[7,16,3,43],[15,40,39,14],[2,30,25,1],[45,1,27,38],[33,47,6,15],[2,25,39,31],[2,29,39,14],[6,45,4,40],[0,45,22,25],[11,12,15,36],[46,4,20,26],[17,14,30,6]],"aciertos":3,"nota":"Nicanor ha sido profesor de aritmética."}]},{"nombre":"Ahora, el ayudante","lema":"Elige tú qué enseñar","fondo":"#d6f3fb","tono":"#8fdcf0","niveles":[{"nombre":"El ensayo","tipo":"ayudante","cod":"gran","cartas":[24,40,8,22,43],"clavo":null,"sol":{"cuatro":[24,40,8,22],"ordenes":{"43":[[40,8,24,22]]}},"nota":"Deja una carta en el sombrero y ordena las otras cuatro para que el mago la adivine."},{"nombre":"La reválida","tipo":"ayudante","cod":"gran","cartas":[10,37,22,25,12],"clavo":null,"sol":{"cuatro":[10,37,22,25],"ordenes":{"12":[[22,25,10,37]]}},"nota":"Igual que antes, con una mano más enredada."},{"nombre":"La carta clavada","tipo":"ayudante","cod":"gran","cartas":[40,46,15,9,23],"clavo":[0,46],"sol":{"cuatro":[46,15,9,23],"ordenes":{"40":[[46,23,9,15]]}},"nota":"Un gracioso ha clavado una carta en la mesa. Esa no se mueve."},{"nombre":"Dos en el sombrero","tipo":"ayudante","cod":"gran","cartas":[44,41,17,32,38,6],"clavo":null,"sol":{"cuatro":[17,32,38,6],"ordenes":{"41":[[38,6,17,32]],"44":[[38,32,6,17]]}},"nota":"Con las mismas cuatro cartas, cambiando solo el orden, el mago tiene que adivinar las dos."},{"nombre":"Dos y un clavo","tipo":"ayudante","cod":"gran","cartas":[0,5,7,9,22,3],"clavo":[1,0],"sol":{"cuatro":[0,7,22,3],"ordenes":{"5":[[3,0,22,7]],"9":[[7,0,22,3]]}},"nota":"Dos en el sombrero y una carta que no se puede mover."},{"nombre":"Tres en el sombrero","tipo":"ayudante","cod":"gran","cartas":[24,8,12,33,31,46,30],"clavo":null,"sol":{"cuatro":[8,12,46,30],"ordenes":{"24":[[30,46,8,12]],"31":[[30,12,8,46]],"33":[[30,8,12,46]]}},"nota":"Las mismas cuatro cartas tienen que servir para las tres."}]},{"nombre":"La fila encantada","lema":"Cada carta anuncia otra","fondo":"#dff6d3","tono":"#a5e08c","niveles":[{"nombre":"La fila corta","tipo":"fila","cod":"cuatro15","cartas":[4,1,24,0,2,27],"sol":[0,4,27,2,1,24],"nota":"Ordénalas para que cada tres cartas seguidas anuncien la siguiente."},{"nombre":"La fila de ocho","tipo":"fila","cod":"cuatro15","cartas":[25,16,27,12,26,24,13,28],"sol":[25,16,24,27,12,26,28,13],"nota":"Cada tres seguidas anuncian la que viene detrás."},{"nombre":"Siete a la mesa","tipo":"fila","cod":"gran","cartas":[5,37,4,11,3,43,21],"sol":[3,37,11,21,5,43,4],"nota":"Ahora, con el gran truco: cada cuatro seguidas anuncian la siguiente."},{"nombre":"Ocho a la mesa","tipo":"fila","cod":"gran","cartas":[29,12,46,18,30,40,28,35],"sol":[28,12,35,46,30,18,29,40]},{"nombre":"Diez a la mesa","tipo":"fila","cod":"gran","cartas":[40,42,21,32,26,15,9,2,46,8],"sol":[8,40,32,21,9,42,26,15,2,46]},{"nombre":"Doce a la mesa","tipo":"fila","cod":"gran","cartas":[41,12,0,4,31,18,44,10,27,24,36,21],"sol":[24,44,4,21,27,36,10,12,31,41,0,18]}]}],"extra":[{"tipo":"fila","cod":"gran","cartas":[24,25,5,18,6,28,12,31],"sol":[5,24,18,31,6,28,12,25]},{"tipo":"ayudante","cod":"gran","cartas":[42,36,22,17,43,13],"clavo":[3,13],"sol":{"cuatro":[36,17,43,13],"ordenes":{"22":[[17,43,36,13]],"42":[[36,43,17,13]]}}},{"tipo":"fila","cod":"gran","cartas":[28,35,18,37,47,6,14,21,0],"sol":[14,35,47,0,18,28,37,6,21]},{"tipo":"ayudante","cod":"gran","cartas":[38,47,13,10,46,44,28],"clavo":null,"sol":{"cuatro":[13,10,44,28],"ordenes":{"38":[[44,10,28,13]],"46":[[44,13,10,28]],"47":[[44,28,13,10]]}}},{"tipo":"fila","cod":"gran","cartas":[5,35,39,8,13,29,47,40,0,19],"sol":[0,47,19,35,5,39,13,29,8,40]},{"tipo":"ayudante","cod":"gran","cartas":[35,22,29,8,41,31],"clavo":null,"sol":{"cuatro":[22,29,8,41],"ordenes":{"31":[[29,41,22,8]],"35":[[29,22,8,41]]}}},{"tipo":"fila","cod":"gran","cartas":[46,37,30,24,43,22,39,16],"sol":[37,30,22,43,39,24,16,46]},{"tipo":"ayudante","cod":"gran","cartas":[28,24,38,22,30,31],"clavo":[3,38],"sol":{"cuatro":[24,38,22,31],"ordenes":{"28":[[24,31,22,38]],"30":[[24,22,31,38]]}}},{"tipo":"fila","cod":"gran","cartas":[35,17,13,45,29,39,30,1,7],"sol":[29,13,7,45,30,17,1,39,35]},{"tipo":"ayudante","cod":"gran","cartas":[22,13,5,42,19,12,29],"clavo":null,"sol":{"cuatro":[5,42,19,29],"ordenes":{"12":[[19,42,5,29]],"13":[[19,42,29,5]],"22":[[19,29,5,42]]}}},{"tipo":"fila","cod":"gran","cartas":[10,35,5,20,41,0,33,27,47,18,38],"sol":[10,27,47,18,0,33,38,20,5,35,41]},{"tipo":"ayudante","cod":"gran","cartas":[14,35,18,2,20,42],"clavo":null,"sol":{"cuatro":[14,35,2,42],"ordenes":{"18":[[14,42,35,2]],"20":[[14,35,42,2]]}}},{"tipo":"fila","cod":"gran","cartas":[17,1,23,19,20,39,46,7],"sol":[1,46,19,17,7,39,23,20]},{"tipo":"ayudante","cod":"gran","cartas":[39,40,46,35,10,1],"clavo":[1,35],"sol":{"cuatro":[46,35,10,1],"ordenes":{"39":[[46,35,1,10]],"40":[[46,35,10,1]]}}},{"tipo":"fila","cod":"gran","cartas":[11,19,5,13,41,34,6,37,28],"sol":[5,37,19,34,6,41,13,28,11]},{"tipo":"ayudante","cod":"gran","cartas":[9,0,24,3,45,23,10],"clavo":null,"sol":{"cuatro":[9,24,45,23],"ordenes":{"0":[[9,45,24,23]],"3":[[9,23,45,24]],"10":[[9,24,45,23]]}}},{"tipo":"fila","cod":"gran","cartas":[39,13,46,17,11,40,33,27,3,23,8,26],"sol":[46,23,27,8,39,13,33,11,40,17,26,3]},{"tipo":"ayudante","cod":"gran","cartas":[22,4,5,33,11,45],"clavo":null,"sol":{"cuatro":[22,33,11,45],"ordenes":{"4":[[11,22,33,45]],"5":[[11,22,45,33]]}}},{"tipo":"fila","cod":"gran","cartas":[30,5,40,41,47,46,24,8],"sol":[46,30,41,5,40,24,47,8]},{"tipo":"ayudante","cod":"gran","cartas":[5,9,8,3,40,10],"clavo":[1,10],"sol":{"cuatro":[5,3,40,10],"ordenes":{"8":[[3,10,40,5]],"9":[[3,10,5,40]]}}},{"tipo":"fila","cod":"gran","cartas":[16,9,2,41,20,33,27,12,47],"sol":[16,33,47,9,20,27,41,2,12]},{"tipo":"ayudante","cod":"gran","cartas":[38,33,4,15,25,40,31],"clavo":null,"sol":{"cuatro":[38,4,15,31],"ordenes":{"25":[[31,4,15,38]],"33":[[31,38,4,15]],"40":[[38,15,31,4]]}}},{"tipo":"fila","cod":"gran","cartas":[21,8,5,44,31,12,17,0,38,29],"sol":[17,5,29,38,21,8,31,44,12,0]},{"tipo":"ayudante","cod":"gran","cartas":[44,8,19,38,31,43],"clavo":null,"sol":{"cuatro":[8,19,38,31],"ordenes":{"43":[[38,8,19,31]],"44":[[38,8,31,19]]}}},{"tipo":"fila","cod":"gran","cartas":[37,4,11,43,3,5,16,19],"sol":[43,11,16,3,37,5,19,4]},{"tipo":"ayudante","cod":"gran","cartas":[31,19,14,20,3,33],"clavo":[1,33],"sol":{"cuatro":[31,14,3,33],"ordenes":{"19":[[14,33,3,31]],"20":[[14,33,31,3]]}}},{"tipo":"fila","cod":"gran","cartas":[3,41,38,32,9,30,20,14,44],"sol":[41,30,14,9,44,32,20,3,38]},{"tipo":"ayudante","cod":"gran","cartas":[22,1,33,27,34,25,47],"clavo":null,"sol":{"cuatro":[22,1,33,47],"ordenes":{"25":[[33,22,47,1]],"27":[[33,47,22,1]],"34":[[33,1,22,47]]}}},{"tipo":"fila","cod":"gran","cartas":[2,21,47,31,41,20,34,14,28,6,10],"sol":[20,2,34,47,21,6,28,41,14,10,31]},{"tipo":"ayudante","cod":"gran","cartas":[35,40,44,2,16,46],"clavo":null,"sol":{"cuatro":[35,40,2,16],"ordenes":{"44":[[40,16,35,2]],"46":[[40,35,16,2]]}}},{"tipo":"fila","cod":"gran","cartas":[7,1,3,8,23,32,26,17],"sol":[3,32,23,8,7,26,17,1]},{"tipo":"ayudante","cod":"gran","cartas":[47,44,38,15,37,42],"clavo":[3,37],"sol":{"cuatro":[47,38,15,37],"ordenes":{"42":[[38,15,47,37]],"44":[[38,47,15,37]]}}},{"tipo":"fila","cod":"gran","cartas":[39,32,29,2,45,17,35,18,6],"sol":[32,17,2,45,35,18,6,39,29]},{"tipo":"ayudante","cod":"gran","cartas":[43,0,17,7,32,1,8],"clavo":null,"sol":{"cuatro":[43,17,7,32],"ordenes":{"0":[[7,32,17,43]],"1":[[7,32,43,17]],"8":[[7,17,43,32]]}}},{"tipo":"fila","cod":"gran","cartas":[25,38,9,40,31,45,20,23,0,16,24,10],"sol":[40,9,24,16,45,10,25,20,38,0,31,23]},{"tipo":"ayudante","cod":"gran","cartas":[46,36,42,28,11,22],"clavo":null,"sol":{"cuatro":[42,28,11,22],"ordenes":{"36":[[42,11,22,28]],"46":[[42,22,11,28]]}}}]};
+if (typeof module !== 'undefined') module.exports = NIVELES;
+</script>
+<script>
+/* Pistas y soluciones de cada código. La tercera pista es la regla entera. */
+const TEXTOS = (() => {
+  const barra = (o) => '<i class="barras">' + o.map((h) => '<b style="height:' + (5 + h * 6) + 'px"></b>').join('') + '</i>', caso = (o, n) => '<span>' + barra(o) + '<em>' + n + '</em></span>';
+  const SEIS = '<div class="tabla" role="img" aria-label="Baja, media, alta: 1. Baja, alta, media: 2. Media, baja, alta: 3. Media, alta, baja: 4. Alta, baja, media: 5. Alta, media, baja: 6.">' + [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map((o, i) => caso(o, i + 1)).join('') + '</div>', DOS = '<div class="tabla" role="img" aria-label="Baja y alta: 1. Alta y baja: 2.">' + caso([0, 2], 1) + caso([2, 0], 2) + '</div>';
+  const IGUAL = ' A igual número, la más baja es la de oros; después, copas, espadas y bastos.';
+  return {
+    reves5: { pistas: ['Todas son de oros: solo importan el número y cómo está puesta la carta.', 'Haz dos montones: las del derecho y las del revés. Mira cuánto sube el número en cada uno.'], regla: 'Del derecho, la escondida es la siguiente. Del revés, la de dos más allá. Tras el 5 viene el 1.' },
+    tres10: { pistas: ['Una de las dos cartas tiene siempre el palo de la escondida. ¿Cuál?', 'La primera dice el palo y desde dónde contar. De la otra solo importa si está del derecho o del revés.'], regla: 'La primera da el palo y desde dónde contar. Si la segunda está del derecho, cuenta 1. Si está del revés, cuenta 2. Tras el 5 viene el 1.' },
+    cuatro15: { pistas: ['La primera carta hace lo mismo que en la función anterior: da el palo y el punto de partida.', 'Fíjate en las otras dos: ¿va delante la baja o la alta?'], regla: 'La primera da el palo y desde dónde contar. Las otras dos dicen cuánto: baja y alta, 1; alta y baja, 2.' + IGUAL + ' Tras el 5 viene el 1.' + DOS, tabla: DOS },
+    dado: { pistas: ['Llámalas baja, media y alta. El palo solo cuenta cuando dos números son iguales.', 'Si la primera es la baja, el dado es 1 o 2. Si es la media, 3 o 4. Si es la alta, 5 o 6.'], regla: 'Lo que habla es el orden de la baja, la media y la alta.' + IGUAL + SEIS },
+    gran: { pistas: ['Ya tienes todas las piezas: una carta da el palo y el punto de partida, y las otras tres dicen un número.', 'La primera manda en el palo. Lee las otras tres como en «El dado».'], regla: 'La primera da el palo y desde dónde contar. Las otras tres dicen cuánto, como en «El dado».' + IGUAL + ' Tras el 12 viene el 1.' + SEIS },
+    soplon: { pistas: ['Siempre hay una carta del revés, y solo una. Mira su palo.', 'La del revés hace el trabajo de la primera carta del gran truco, esté donde esté.'], regla: 'La carta del revés da el palo y desde dónde contar. Las otras tres, en el orden en que están, dicen cuánto. Tras el 12 viene el 1.' + SEIS },
+    ultimo: { pistas: ['Hay un sitio que acierta siempre el palo de la escondida, y no es el primero.', 'Manda la última. Y la cuenta no va hacia delante.'], regla: 'La última da el palo y desde dónde contar. Las tres primeras dicen cuánto, pero hacia atrás. Antes del 1 viene el 12.' + SEIS },
+    reves: { pistas: ['Manda la primera. En las otras tres da igual cuál sea la baja y cuál la alta.', 'Cada una de las otras tres tiene su propio valor, que solo cuenta si está del revés.'], regla: 'La primera da el palo y desde dónde contar. Del revés, la segunda vale 1, la tercera 2 y la cuarta 4; del derecho, nada. Suma y cuenta hacia delante. Tras el 12 viene el 1.' },
+    palos: { pistas: ['Manda la primera, y las otras tres dicen un número por su orden. Lo que cambia es qué es «baja» y qué es «alta».', 'Violeta mira antes el palo que el número.'], regla: 'Como el gran truco, pero la baja, la media y la alta se deciden por el palo: oros, copas, espadas y bastos. Solo a igual palo manda el número.' + SEIS },
+    rueda: { pistas: ['Pon toda la baraja en una sola rueda: oros, copas, espadas y bastos. Tras el 12 de oros viene el 1 de copas.', 'Cuenta desde la primera carta. Cuánto, lo dicen las cartas del revés, y la primera también habla.'], regla: 'Toda la baraja es una rueda: oros, copas, espadas, bastos y vuelta a empezar. Del revés, la primera vale 1, la segunda 2, la tercera 4 y la cuarta 8. Suma y cuenta ese número desde la primera carta.' },
+    suma: { pistas: ['La carta que da el palo cambia de sitio. ¿Quién dice cuál es?', 'Suma los cuatro números y divide entre cuatro. Lo que importa es el resto.'], regla: 'Suma los cuatro números y divide entre 4. Resto 1, manda la primera; resto 2, la segunda; resto 3, la tercera; resto 0, la cuarta. Esa da el palo y desde dónde contar. Las otras tres dicen cuánto, como en el gran truco.' + SEIS }
+  };
+})();
+</script>
+<script>
+/* La baraja española en pixel-art. Las cartas se dibujan una vez y se guardan como imagen. */
+const Baraja = (() => {
+  const NEGRO = '#2b1b4d', W = 38, H = 58, mW = 19, mH = 25;
+  const lienzo = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, caja = (g, c, x, y, w = 1, h = 1) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+  const PINTA = [['#f0a400', '#ffd95a', '#b96f00'], ['#e8324a', '#ff8fa0', '#a81632'], ['#2f7bff', '#a9ccff', '#1b4fb0'], ['#1fa055', '#86dd9a', '#0e6b36']];
+  const CIFRA = ['0110,1001,1001,1001,1001,1001,0110', '0010,0110,0010,0010,0010,0010,0111', '0110,1001,0001,0010,0100,1000,1111', '1110,0001,0001,0110,0001,0001,1110', '1001,1001,1001,1111,0001,0001,0001', '1111,1000,1110,0001,0001,1001,0110', '0110,1000,1000,1110,1001,1001,0110', '1111,0001,0010,0010,0100,0100,0100', '0110,1001,1001,0110,1001,1001,0110', '0110,1001,1001,0111,0001,0001,0110'].map((s) => s.split(','));
+  const ancho = (v) => String(v).length * 5 - 1;
+  function numero(g, v, x, y, col) { [...String(v)].forEach((d, i) => CIFRA[+d].forEach((f, j) => [...f].forEach((b, k) => { if (b === '1') caja(g, col, x + i * 5 + k, y + j); }))); }
+  /* dibujos de 9×9 por letras */
+  const COLOR = { a: '#ffd21a', b: '#fff3a0', c: '#c98a00', d: '#e8324a', e: '#ff8fa0', f: '#a81632', g: '#9cc6ff', h: '#e6f2ff', i: '#3f74d8', j: '#1fa055', k: '#7fdc8f', l: '#0e6b36', m: '#a5662c', p: '#6b4226', q: '#dba263', n: '#ffffff', z: NEGRO };
+  const PALO = ['..ccccc..,.caaaaac.,cabbaaaac,cabadaaac,caadedaac,caaadaaac,caaaaaaac,.caaaaac.,..ccccc..', '.ccccccc.,ceddddddc,.ceddddf.,.cedddf..,..cddf...,...cc....,...aa....,..caac...,.cccccc..', '....i....,...ihi...,...ihi...,...ihg...,...ihi...,.caaaaac.,...fdf...,...fdf...,...cac...', '...ppp...,..pqmmp..,j.pqmmp..,kjpqmmpjk,..pmqmpj.,..pqmmp..,...pqp...,...pqp...,...ppp...'].map((s) => s.split(','));
+  const palo = (g, p, x, y) => PALO[p].forEach((f, j) => [...f].forEach((q, i) => { if (q !== '.') caja(g, COLOR[q], x + i, y + j); }));
+  function doble(g, p, x, y, k = 2) { PALO[p].forEach((f, j) => [...f].forEach((q, i) => { if (q !== '.') caja(g, COLOR[q], x + i * k, y + j * k, k, k); })); }
+  function papel(g, w, h, col, p) { caja(g, NEGRO, 1, 0, w - 2, h); caja(g, NEGRO, 0, 1, w, h - 2); caja(g, col, 2, 1, w - 4, h - 2); caja(g, col, 1, 2, w - 2, h - 4); }
+  /* la «pinta»: el marco tiene un corte más por cada palo, como en las barajas de verdad */
+  function marco(g, p, col) { const c = PINTA[p][0], x0 = 3, x1 = W - 4, y0 = 3, y1 = H - 4; caja(g, c, x0, y0, 1, y1 - y0 + 1); caja(g, c, x1, y0, 1, y1 - y0 + 1); caja(g, c, x0, y0, x1 - x0 + 1, 1); caja(g, c, x0, y1, x1 - x0 + 1, 1); for (let i = 0; i < p; i++) { const x = Math.round(x0 + (x1 - x0) * (i + 1) / (p + 1)) - 1; caja(g, col, x, y0, 3, 1); caja(g, col, x, y1, 3, 1); } }
+  const SITIOS = { 2: [[19, 18], [19, 39]], 3: [[19, 16], [19, 28.5], [19, 41]], 4: [[13, 18], [25, 18], [13, 39], [25, 39]], 5: [[13, 17], [25, 17], [19, 28.5], [13, 40], [25, 40]], 6: [[13, 17], [25, 17], [13, 28.5], [25, 28.5], [13, 40], [25, 40]], 7: [[13, 17], [25, 17], [19, 22.5], [13, 28.5], [25, 28.5], [13, 40], [25, 40]], 8: [[13, 17], [25, 17], [19, 22.5], [13, 28.5], [25, 28.5], [19, 34.5], [13, 40], [25, 40]], 9: [[10, 17], [19, 17], [28, 17], [10, 28.5], [19, 28.5], [28, 28.5], [10, 40], [19, 40], [28, 40]] };
+  /* ---------- figuras ---------- */
+  function figura(g, v, p) {
+    const [c, l, s] = PINTA[p], r = (q, x, y, w, h) => caja(g, q, x, y, w, h), piel = '#ffd2ae', sonr = '#ff9d9d', q = PINTA[(p + 2) % 4][0], ql = PINTA[(p + 2) % 4][1];
+    if (v === 9) { /* sota */
+      r('#8a4b22', 13, 14, 12, 8); r(piel, 15, 14, 8, 8); r(sonr, 15, 18, 1, 1); r(sonr, 22, 18, 1, 1); r(NEGRO, 17, 17, 1, 1); r(NEGRO, 20, 17, 1, 1); r('#c2185b', 18, 20, 2, 1);
+      r(c, 12, 11, 14, 3); r(l, 12, 11, 14, 1); r(c, 14, 9, 9, 2); r(q, 23, 5, 2, 6); r(ql, 23, 5, 1, 5);
+      r('#ffffff', 15, 22, 8, 2); r(c, 12, 24, 14, 13); r(l, 14, 24, 2, 12); r(s, 24, 25, 2, 12); r('#ffd21a', 12, 33, 14, 2); r(q, 18, 24, 2, 9); r(q, 10, 24, 2, 8); r(q, 26, 24, 2, 5); r(piel, 10, 32, 2, 2); r(piel, 26, 22, 2, 2); r(c, 11, 37, 16, 3); r(s, 11, 39, 16, 1);
+      r(q, 14, 40, 4, 8); r(ql, 14, 40, 1, 8); r(q, 20, 40, 4, 8); r(ql, 20, 40, 1, 8); r('#6b4226', 12, 48, 6, 3); r('#6b4226', 20, 48, 6, 3); palo(g, p, 25, 13);
+    } else if (v === 10) { /* caballo */
+      const pelo = '#fff3df', som = '#e0b98a', cr = '#a5662c'; r(pelo, 9, 32, 18, 9); r(som, 9, 39, 18, 2); r(pelo, 24, 25, 6, 9); r(pelo, 27, 24, 6, 5); r(som, 31, 27, 2, 2); r(pelo, 27, 21, 2, 3); r(NEGRO, 29, 25, 1, 1); r(cr, 24, 23, 2, 9); r(cr, 6, 32, 3, 9); r(cr, 5, 38, 2, 5);
+      r(pelo, 10, 41, 3, 8); r(pelo, 15, 41, 3, 6); r(pelo, 20, 41, 3, 8); r(pelo, 25, 40, 3, 4); r(pelo, 27, 43, 3, 3); r(cr, 10, 49, 3, 2); r(cr, 15, 47, 3, 2); r(cr, 20, 49, 3, 2); r(cr, 28, 45, 3, 2); r('#ffd21a', 29, 27, 1, 3); r('#d9364f', 24, 29, 6, 1);
+      r(q, 11, 31, 11, 5); r('#ffd21a', 11, 35, 11, 1); r(c, 13, 21, 9, 11); r(l, 14, 21, 2, 10); r(s, 20, 22, 2, 10); r('#ffd21a', 13, 29, 9, 1); r(q, 15, 32, 4, 9); r('#6b4226', 15, 41, 5, 2); r(c, 21, 23, 4, 3); r(piel, 25, 23, 2, 2); r(q, 8, 21, 5, 12); r(ql, 8, 21, 1, 11);
+      r('#8a4b22', 13, 14, 8, 6); r(piel, 14, 14, 7, 7); r(NEGRO, 17, 16, 1, 1); r(NEGRO, 20, 16, 1, 1); r('#c2185b', 18, 19, 2, 1); r(c, 12, 12, 11, 2); r(l, 12, 12, 11, 1); r(c, 14, 10, 7, 2); r(ql, 10, 9, 4, 3); palo(g, p, 25, 11);
+    } else { /* rey */
+      r('#e8e8fa', 12, 18, 14, 10); r(piel, 14, 14, 10, 8); r(sonr, 14, 18, 2, 1); r(sonr, 22, 18, 2, 1); r(NEGRO, 16, 16, 1, 2); r(NEGRO, 21, 16, 1, 2); r('#ffb98d', 18, 18, 2, 1); r('#ffffff', 14, 20, 10, 6); r('#dcdcf2', 16, 26, 6, 2); r('#c2185b', 18, 21, 2, 1);
+      r('#ffd21a', 13, 10, 12, 4); r('#c98a00', 13, 13, 12, 1); for (const x of [13, 18, 23]) { r('#ffd21a', x, 7, 2, 3); r('#fff3a0', x, 7, 1, 1); } r(c, 18, 11, 2, 2);
+      r(c, 10, 26, 18, 23); r(c, 9, 32, 20, 17); r(l, 11, 27, 2, 20); r(s, 26, 28, 3, 21); r('#ffffff', 15, 28, 8, 21); r('#ffffff', 14, 20, 10, 7); r(q, 16, 28, 6, 21); r(ql, 16, 28, 2, 20); for (const y of [31, 36, 41]) r('#ffd21a', 18, y, 2, 2); r('#ffffff', 9, 47, 20, 4); for (const x of [11, 16, 21, 26]) r(NEGRO, x, 48, 1, 2); r('#c2185b', 18, 22, 2, 1); r('#ffffff', 9, 26, 6, 3); r('#ffffff', 23, 26, 6, 3); r(NEGRO, 11, 27, 1, 1); r(NEGRO, 25, 27, 1, 1);
+      r(piel, 27, 35, 3, 3); r(piel, 8, 35, 3, 3); r('#ffd21a', 8, 29, 2, 19); r('#ffd21a', 7, 27, 4, 3); palo(g, p, 25, 26);
+    }
+  }
+  function grande(c, rev) {
+    const v = c % 12, p = Math.floor(c / 12), k = lienzo(W, H), g = k.getContext('2d'), P = rev ? '#e9dcff' : '#fffdf6'; if (rev) { g.translate(W, H); g.rotate(Math.PI); } papel(g, W, H, P); marco(g, p, P);
+    if (v === 0) { doble(g, p, 10, 20); if (p === 0) { for (const [x, y] of [[18, 12], [18, 43], [6, 28], [30, 28]]) caja(g, '#ffd21a', x, y, 2, 2); for (const [x, y] of [[9, 17], [27, 17], [9, 39], [27, 39]]) caja(g, '#e8324a', x, y, 2, 2); } else for (const [x, y] of [[18, 14], [18, 43], [7, 28], [29, 28]]) caja(g, PINTA[p][1], x, y, 2, 2); }
+    else if (v < 9) for (const [x, y] of SITIOS[v + 1]) palo(g, p, x - 4, Math.floor(y) - 4); else figura(g, v, p);
+    const t = v + 1, a = ancho(t); caja(g, P, 4, 4, a + 2, 9); numero(g, t, 5, 5, PINTA[p][2]); g.save(); g.translate(W, H); g.rotate(Math.PI); caja(g, P, 4, 4, a + 2, 9); numero(g, t, 5, 5, PINTA[p][2]); g.restore(); return k;
+  }
+  function mini(c, rev) { const v = c % 12 + 1, p = Math.floor(c / 12), k = lienzo(mW, mH), g = k.getContext('2d'); if (rev) { g.translate(mW, mH); g.rotate(Math.PI); } papel(g, mW, mH, rev ? '#e9dcff' : '#fffdf6'); caja(g, PINTA[p][0], 2, 2, mW - 4, 1); caja(g, PINTA[p][0], 2, mH - 3, mW - 4, 1); numero(g, v, Math.round((mW - ancho(v)) / 2), 4, PINTA[p][2]); palo(g, p, 5, 12); return k; }
+  function dorso(w, h) { const k = lienzo(w, h), g = k.getContext('2d'); papel(g, w, h, '#fffdf6'); caja(g, '#7d4bea', 3, 3, w - 6, h - 6); for (let y = 3; y < h - 3; y++) for (let x = 3; x < w - 3; x++) { if ((x + y) % 6 === 0 || (x - y + 60) % 6 === 0) caja(g, '#b99bff', x, y); } const x = Math.floor(w / 2) - 4, y = Math.floor(h / 2) - 5; if (w > 20) { caja(g, '#ffd21a', x - 1, y - 1, 11, 12); caja(g, '#7d4bea', x, y, 9, 10); } const q = '01110,10001,00001,00010,00100,00000,00100'.split(','); q.forEach((f, j) => [...f].forEach((b, i) => { if (b === '1') caja(g, '#ffffff', x + 2 + i, y + 1 + j); })); return k; }
+  function dado(n, k = 2) { const a = lienzo(13 * k, 13 * k), g = a.getContext('2d'); g.scale(k, k); caja(g, NEGRO, 1, 0, 11, 13); caja(g, NEGRO, 0, 1, 13, 11); caja(g, '#ffffff', 1, 1, 11, 11); caja(g, '#d9def2', 1, 11, 11, 1); const S = { 1: [[5, 5]], 2: [[3, 3], [8, 8]], 3: [[2, 2], [5.5, 5.5], [9, 9]], 4: [[3, 3], [8, 3], [3, 8], [8, 8]], 5: [[2, 2], [9, 2], [5.5, 5.5], [2, 9], [9, 9]], 6: [[3, 2], [8, 2], [3, 5.5], [8, 5.5], [3, 9], [8, 9]] }; for (const [x, y] of S[n] || []) { g.fillStyle = n === 1 ? '#e8324a' : '#3f51b5'; const t = n === 1 ? 3 : 2; g.fillRect(x, y, t, t); } if (!S[n]) numero(g, 7, 5, 3, '#fff'); return a; }
+  const banco = {}, toma = (id, f) => banco[id] || (banco[id] = f()), url = (id, f) => toma('u' + id, () => toma(id, f).toDataURL());
+  const lienzoMini = (m) => toma('m' + m, () => mini(m % 48, m > 47)), lienzoDorso = () => toma('dm', () => dorso(mW, mH)), lienzoDado = (n) => toma('d' + n, () => dado(n));
+  const urlPalo = (p) => url('p' + p, () => { const k = lienzo(9, 9); palo(k.getContext('2d'), p, 0, 0); return k; });
+  return { W, H, mW, mH, NEGRO, PINTA, lienzo, caja, numero, palo, grande: (m) => url('g' + m, () => grande(m % 48, m > 47)), mini: (m) => url('m' + m, () => lienzoMini(m)), dorso: () => url('dg', () => dorso(W, H)), dorsoMini: () => url('dm', lienzoDorso), dado: (n) => url('d' + n, () => lienzoDado(n)), urlPalo, lienzoMini, lienzoDorso, lienzoDado };
+})();
+</script>
+<script>
+/* El teatro: telón, luces, mago, conejo ayudante, mesa y sombrero. */
+const Escena = (() => {
+  const { lienzo, caja, NEGRO } = Baraja, W = 200, H = 96, SUELO = 76;
+  const guardado = {};
+  function perfila(c) { const g = c.getContext('2d'), w = c.width, h = c.height, d = g.getImageData(0, 0, w, h).data, hay = (x, y) => x >= 0 && y >= 0 && x < w && y < h && d[(y * w + x) * 4 + 3] > 0; g.fillStyle = NEGRO; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (!hay(x, y) && (hay(x - 1, y) || hay(x + 1, y) || hay(x, y - 1) || hay(x, y + 1))) g.fillRect(x, y, 1, 1); return c; }
+  const saca = (id, w, h, f) => { if (guardado[id]) return guardado[id]; const c = lienzo(w, h), g = c.getContext('2d'); f((q, x, y, a, b) => caja(g, q, x, y, a, b)); return guardado[id] = perfila(c); };
+  /* ---------- los magos: capa, forro, pelo, tocado, cara ---------- */
+  const MAGOS = {
+    casa: { capa: '#7d4bea', luz: '#a985ff', forro: '#ffd21a', pelo: '#6b3a1c', gorro: 'chistera', cinta: '#ff4d8d', bigote: true },
+    soplon: { capa: '#1fa055', luz: '#63d07c', forro: '#fff08a', pelo: '#2b1b4d', gorro: 'chistera', cinta: '#ffd21a', bigote: true, patillas: true },
+    ultimo: { capa: '#e8324a', luz: '#ff7d8c', forro: '#8fe3ff', pelo: '#2b1b4d', gorro: 'turbante', cinta: '#18bfd0', dama: true },
+    reves: { capa: '#2f7bff', luz: '#8fb8ff', forro: '#ffb0d0', pelo: '#ff8f1f', gorro: 'bombin', cinta: '#ffffff', gafas: true },
+    palos: { capa: '#b04be0', luz: '#d99bff', forro: '#c9ffd9', pelo: '#ffcf3a', gorro: 'tiara', cinta: '#ff4d8d', dama: true, larga: true },
+    rueda: { capa: '#c2185b', luz: '#ff6fa3', forro: '#ffe38a', pelo: '#8d93b5', gorro: 'chistera', cinta: '#8fe3ff', monoculo: true, barba: true },
+    suma: { capa: '#0f8f9c', luz: '#5fd7e0', forro: '#ffd9a0', pelo: '#ffffff', gorro: 'birrete', cinta: '#ffd21a', gafas: true, barba: true, bigote: true }
+  };
+  /* mago de 36×50; pose: q quieto, z parpadeo, d piensa, v contento, x chasco */
+  function mago(id, pose) {
+    const m = MAGOS[id] || MAGOS.casa; return saca('mago' + id + pose, 38, 52, (r) => {
+      const x = 7, piel = '#ffd2ae', arriba = pose === 'v', y = 0;
+      /* capa y cuerpo */
+      if (arriba) { r(m.capa, 3, 14, 6, 14); r(m.capa, 29, 14, 6, 14); r(m.forro, 6, 20, 5, 12); r(m.forro, 27, 20, 5, 12); }
+      r(m.capa, x, 25, 24, 21); r(m.capa, x - 2, 32, 28, 15); r(m.luz, x - 1, 33, 2, 13); r(m.luz, x + 1, 26, 2, 8); r(m.forro, x + 5, 26, 14, 20);
+      if (m.larga) { r(m.capa, x + 5, 30, 14, 17); r(m.luz, x + 7, 32, 2, 14); r(m.forro, x + 9, 26, 6, 4); } else { r('#33285c', x + 6, 26, 12, 14); r('#ffffff', x + 9, 26, 6, 10); r(m.cinta, x + 9, 27, 2, 3); r(m.cinta, x + 13, 27, 2, 3); r(m.cinta, x + 11, 28, 2, 1); r('#33285c', x + 11, 32, 1, 1); r('#33285c', x + 11, 34, 1, 1); r('#33285c', x + 6, 40, 5, 8); r('#33285c', x + 13, 40, 5, 8); r('#ffffff', x + 5, 48, 6, 2); r('#ffffff', x + 13, 48, 6, 2); }
+      if (m.larga) { r('#ffffff', x + 6, 47, 5, 2); r('#ffffff', x + 13, 47, 5, 2); }
+      r(m.capa, x + 3, 23, 5, 4); r(m.capa, x + 16, 23, 5, 4);
+      /* manos */
+      if (arriba) { r('#ffffff', 3, 10, 5, 5); r('#ffffff', 30, 10, 5, 5); } else if (pose === 'd') { r(m.capa, x + 17, 22, 6, 9); r('#ffffff', x + 17, 18, 5, 5); r('#ffffff', x - 1, 36, 5, 4); } else { r('#ffffff', x - 1, 36, 5, 4); r('#ffffff', x + 20, 36, 5, 4); }
+      /* cabeza */
+      if (m.dama) { r(m.pelo, x + 3, 12, 18, 12); if (m.larga) r(m.pelo, x + 3, 20, 4, 12), r(m.pelo, x + 17, 20, 4, 12); } else r(m.pelo, x + 4, 12, 16, m.patillas ? 11 : 7);
+      r(piel, x + 5, 12, 14, 12); r(piel, x + 9, 24, 6, 2); r('#ff9d9d', x + 6, 19, 2, 1); r('#ff9d9d', x + 16, 19, 2, 1); if (m.dama) r(m.pelo, x + 5, 12, 14, 2);
+      if (m.barba) { r(m.pelo, x + 5, 20, 14, 5); r(m.pelo, x + 7, 25, 10, 3); }
+      const ojo = pose === 'z' ? [2, 1] : [1, 2]; if (pose === 'x') { for (const a of [x + 7, x + 14]) { r(NEGRO, a, 15, 1, 1); r(NEGRO, a + 2, 15, 1, 1); r(NEGRO, a + 1, 16, 1, 1); r(NEGRO, a, 17, 1, 1); r(NEGRO, a + 2, 17, 1, 1); } } else { r(NEGRO, x + 8, 16, ...ojo); r(NEGRO, x + 15, 16, ...ojo); }
+      if (m.gafas) for (const a of [x + 6, x + 13]) { r('#4a3a7c', a, 14, 5, 1); r('#4a3a7c', a, 18, 5, 1); r('#4a3a7c', a, 14, 1, 5); r('#4a3a7c', a + 4, 14, 1, 5); } if (m.gafas) r('#4a3a7c', x + 11, 15, 2, 1);
+      if (m.monoculo) { r('#ffd21a', x + 13, 14, 5, 1); r('#ffd21a', x + 13, 18, 5, 1); r('#ffd21a', x + 13, 14, 1, 5); r('#ffd21a', x + 17, 14, 1, 5); r('#ffd21a', x + 18, 19, 1, 4); }
+      r('#ffb98d', x + 11, 18, 2, 2); if (m.bigote) { r(m.pelo === '#ffffff' ? '#e4e4f4' : m.pelo, x + 7, 20, 10, 1); r(m.pelo === '#ffffff' ? '#e4e4f4' : m.pelo, x + 6, 19, 2, 1); r(m.pelo === '#ffffff' ? '#e4e4f4' : m.pelo, x + 16, 19, 2, 1); }
+      if (pose === 'v') r('#c2185b', x + 10, 21, 4, 2); else if (pose === 'x') r('#c2185b', x + 10, 22, 4, 1); else r('#c2185b', x + 10, 21, m.dama ? 4 : 3, 1);
+      /* tocado */
+      const t = m.gorro; if (t === 'chistera') { r('#33285c', x + 6, 1, 12, 10); r('#5a4a94', x + 7, 1, 2, 9); r(m.cinta, x + 6, 8, 12, 2); r('#33285c', x + 2, 10, 20, 3); r('#5a4a94', x + 2, 10, 20, 1); }
+      else if (t === 'bombin') { r('#8a5a34', x + 6, 4, 12, 7); r('#8a5a34', x + 8, 3, 8, 1); r('#b9814f', x + 7, 4, 2, 5); r(m.cinta, x + 6, 9, 12, 1); r('#8a5a34', x + 3, 10, 18, 2); }
+      else if (t === 'turbante') { r('#ffffff', x + 4, 6, 16, 7); r('#ffffff', x + 6, 4, 12, 3); r(m.cinta, x + 4, 9, 16, 1); r(m.cinta, x + 8, 6, 8, 1); r('#ffd21a', x + 10, 6, 4, 4); r('#e8324a', x + 11, 7, 2, 2); r(m.cinta, x + 11, 1, 2, 5); r('#8fe3ff', x + 11, 1, 1, 4); }
+      else if (t === 'tiara') { r(m.pelo, x + 4, 9, 16, 4); r(m.pelo, x + 6, 7, 12, 3); r('#ffd21a', x + 5, 9, 14, 2); r('#ffd21a', x + 8, 7, 2, 2); r('#ffd21a', x + 11, 5, 2, 4); r('#ffd21a', x + 14, 7, 2, 2); r(m.cinta, x + 11, 8, 2, 2); }
+      else { r('#33285c', x + 2, 7, 20, 3); r('#5a4a94', x + 2, 7, 20, 1); r('#33285c', x + 6, 10, 12, 3); r(m.cinta, x + 20, 9, 1, 6); r(m.cinta, x + 19, 14, 3, 3); }
+    });
+  }
+  /* conejo ayudante de 26×44; pose: q, z, v, x */
+  function conejo(pose) {
+    return saca('conejo' + pose, 28, 46, (r) => {
+      const y = pose === 'v' ? 0 : 1, caida = pose === 'x';
+      if (caida) { r('#ffffff', 2, 13, 4, 11); r('#ffb7d0', 3, 15, 2, 8); r('#ffffff', 22, 13, 4, 11); r('#ffb7d0', 23, 15, 2, 8); } else { r('#ffffff', 7, 1 + y, 5, 13); r('#ffb7d0', 8, 3 + y, 2, 9); r('#ffffff', 16, 1 + y, 5, 13); r('#ffb7d0', 18, 3 + y, 2, 9); }
+      r('#ffffff', 5, 13, 18, 11); r('#ffffff', 7, 12, 14, 13); r('#e7e3f7', 5, 21, 2, 3); r('#ff9fc4', 6, 19, 3, 2); r('#ff9fc4', 19, 19, 3, 2);
+      if (pose === 'z') { r(NEGRO, 9, 17, 3, 1); r(NEGRO, 16, 17, 3, 1); } else if (pose === 'x') { r(NEGRO, 9, 17, 2, 2); r(NEGRO, 17, 17, 2, 2); r(NEGRO, 8, 15, 2, 1); r(NEGRO, 18, 15, 2, 1); r('#5fc7ff', 19, 20, 1, 3); } else { r(NEGRO, 10, 16, 2, 3); r(NEGRO, 16, 16, 2, 3); r('#ffffff', 10, 16, 1, 1); r('#ffffff', 16, 16, 1, 1); }
+      r('#ff5f8f', 13, 19, 2, 2); r('#c2185b', 12, 21, 1, 1); r('#c2185b', 15, 21, 1, 1); r('#ffffff', 13, 22, 2, 2); r('#d3cdee', 13, 23, 2, 1);
+      r('#e8324a', 7, 26, 14, 11); r('#ff7d8c', 8, 26, 2, 10); r('#a81632', 18, 27, 3, 10); r('#ffffff', 11, 26, 6, 10); r('#ffd21a', 13, 30, 2, 1); r('#ffd21a', 13, 33, 2, 1); r('#18bfd0', 9, 25, 4, 3); r('#18bfd0', 15, 25, 4, 3); r('#0f8f9c', 13, 26, 2, 1);
+      if (pose === 'v') { r('#ffffff', 2, 20, 4, 9); r('#ffffff', 22, 20, 4, 9); r('#ffffff', 1, 17, 5, 4); r('#ffffff', 22, 17, 5, 4); } else { r('#ffffff', 3, 27, 4, 8); r('#ffffff', 21, 27, 4, 8); }
+      r('#ffffff', 8, 37, 5, 5); r('#ffffff', 15, 37, 5, 5); r('#ffffff', 5, 41, 8, 3); r('#ffffff', 15, 41, 8, 3); r('#e7e3f7', 5, 43, 8, 1); r('#e7e3f7', 15, 43, 8, 1);
+    });
+  }
+  const mesa = () => saca('mesa', 58, 30, (r) => { r('#ffd21a', 2, 2, 54, 2); r('#4a5be8', 2, 4, 54, 20); r('#7f8dff', 2, 4, 54, 2); r('#3443b8', 2, 22, 54, 2); for (let x = 3; x < 54; x += 6) { r('#ffd21a', x, 24, 4, 2); r('#c98a00', x + 1, 26, 2, 1); } for (const [x, y] of [[8, 11], [20, 16], [36, 10], [47, 16], [28, 19]]) { r('#ffe14a', x, y - 1, 1, 3); r('#ffe14a', x - 1, y, 3, 1); } r('#e8d9ff', 14, 9, 1, 1); r('#e8d9ff', 42, 19, 1, 1); r('#e8d9ff', 27, 10, 1, 1); });
+  const sombrero = () => saca('sombrero', 34, 22, (r) => { r('#33285c', 2, 2, 30, 4); r('#5a4a94', 2, 2, 30, 1); r('#1d1440', 6, 3, 22, 2); r('#33285c', 7, 6, 20, 14); r('#5a4a94', 9, 6, 3, 14); r('#ff4d8d', 7, 7, 20, 3); r('#ff9fc4', 9, 7, 3, 3); });
+  const sombreroDelante = () => saca('sombreroD', 34, 22, (r) => { r('#33285c', 2, 5, 30, 1); r('#33285c', 7, 6, 20, 14); r('#5a4a94', 9, 6, 3, 14); r('#ff4d8d', 7, 7, 20, 3); r('#ff9fc4', 9, 7, 3, 3); });
+  function fondo(tono) {
+    const c = lienzo(W, H), g = c.getContext('2d'), P = [['#fff3da', '#ffe7bd', '#ffd3e2'], ['#e7f6ff', '#d2edff', '#ffe28a'], ['#fff0f6', '#ffe0ec', '#aee3f5'], ['#eefbe6', '#dcf4cf', '#d6c2ff']][tono % 4], r = (q, x, y, w = 1, h = 1) => caja(g, q, x, y, w, h);
+    r(P[0], 0, 0, W, SUELO); for (let x = 0; x < W; x += 16) r(P[1], x, 0, 8, SUELO); for (const [x, y] of [[46, 22], [62, 14], [84, 24], [100, 15], [118, 25], [138, 13], [154, 23], [72, 34], [128, 36]]) { r(P[2], x - 2, y, 5, 1); r(P[2], x, y - 2, 1, 5); r('#ffffff', x, y); }
+    /* suelo de tablas */
+    r('#f2c48c', 0, SUELO, W, H - SUELO); r('#ffdcae', 0, SUELO, W, 1); for (let i = 0; i < 4; i++) r('#dca468', 0, SUELO + 4 + i * 5, W, 1); for (let i = 0; i < 4; i++) for (let x = (i * 23) % 40; x < W; x += 40) r('#dca468', x, SUELO + (i ? 5 * i : 1), 1, i ? 4 : 3);
+    /* telón */
+    for (const lado of [0, 1]) for (let i = 0; i < 30; i++) { const x = lado ? W - 1 - i : i, k = i % 7, q = k < 2 ? '#c41f3c' : k < 5 ? '#e8324a' : '#ff6b78', fin = i < 22 ? SUELO + 3 : SUELO + 3 - (i - 21) * 4, y0 = 0; r(q, x, y0, 1, fin); if (i < 22) r('#ffd21a', x, fin, 1, 2); r(NEGRO, x, fin + (i < 22 ? 2 : 0), 1, 1); }
+    for (const lado of [0, 1]) { const x = lado ? W - 24 : 0; r('#ffd21a', x, 46, 24, 3); r('#c98a00', x, 48, 24, 1); r('#ffd21a', lado ? W - 25 : 22, 45, 3, 9); }
+    /* bambalina con picos */
+    for (let x = 0; x < W; x++) { const a = Math.round(Math.abs(Math.sin(x * Math.PI / 25)) * 7) + 7; r(x % 25 < 12 ? '#e8324a' : '#d42843', x, 0, 1, a); r('#ffd21a', x, a, 1, 2); r(NEGRO, x, a + 2, 1, 1); } r('#ffd21a', 0, 0, W, 4); r('#c98a00', 0, 4, W, 1); return c;
+  }
+  /* e: {t, mago, cara, conejo, carta (0..1 lo que asoma), que:{tipo:'carta'|'dado'|'nada', v}, tapada, bocadillo:{carta|dado}, fiesta, tomate, cuantas} */
+  function monta(cv, tono) {
+    cv.width = W; cv.height = H; const g = cv.getContext('2d'), F = fondo(tono);
+    return { W, H, pinta(e) {
+      const t = e.t; g.clearRect(0, 0, W, H); g.drawImage(F, 0, 0); for (let x = 5, i = 0; x < W; x += 10, i++) caja(g, (Math.floor(t / 260) + i) % 3 ? '#fff7c9' : '#ff9d2e', x, 1, 2, 2);
+      const px = 34, sx = 131, salto = e.conejo === 'v' ? Math.abs(Math.round(Math.sin(t / 130) * 5)) : 0;
+      g.drawImage(mago(e.mago, e.cara === 'q' && t % 3700 < 140 ? 'z' : e.cara), px, SUELO - 40 - (e.cara === 'v' ? Math.abs(Math.round(Math.sin(t / 170) * 2)) : 0)); g.drawImage(conejo(e.conejo === 'q' && (t + 900) % 3100 < 140 ? 'z' : e.conejo), sx + 5, SUELO - 32 - salto);
+      const mx = 71, my = SUELO - 13; g.drawImage(mesa(), mx, my); g.drawImage(sombrero(), mx + 12, my - 18);
+      const n = e.cuantas || 1, sube = Math.round(8 + (e.carta || 0) * 17); for (let i = 0; i < n; i++) { const im = e.que.tipo === 'dado' ? Baraja.lienzoDado(e.tapada ? 7 : e.que.v) : e.tapada || e.que.v === undefined ? Baraja.lienzoDorso() : Baraja.lienzoMini(e.que.v), w = e.que.tipo === 'dado' ? 26 : 19, h = e.que.tipo === 'dado' ? 26 : 25, x = mx + 29 - Math.round(w / 2) + Math.round((i - (n - 1) / 2) * 6), y = my - 13 - sube; if (e.que.tipo === 'dado' && e.tapada) continue; g.save(); g.beginPath(); g.rect(0, 0, W, my - 13); g.clip(); g.drawImage(im, x, y); g.restore(); } g.drawImage(sombreroDelante(), mx + 12, my - 18); if (e.que.tipo === 'dado' && e.tapada) { caja(g, '#ffffff', mx + 27, my - 6, 4, 1); caja(g, '#ffffff', mx + 30, my - 5, 1, 2); caja(g, '#ffffff', mx + 28, my - 3, 2, 1); caja(g, '#ffffff', mx + 28, my - 2, 1, 1); caja(g, '#ffffff', mx + 28, my + 0, 1, 1); }
+      if (e.bocadillo) { const x = px + 20, y = 7; caja(g, NEGRO, x + 1, y, 27, 31); caja(g, NEGRO, x, y + 1, 29, 29); caja(g, '#ffffff', x + 1, y + 1, 27, 29); caja(g, NEGRO, x + 3, y + 30, 5, 4); caja(g, '#ffffff', x + 4, y + 29, 3, 4); if (e.bocadillo.duda) g.drawImage(Baraja.lienzoDorso(), x + 5, y + 3); else if (e.bocadillo.dado) g.drawImage(Baraja.lienzoDado(e.bocadillo.dado), x + 1, y + 3); else g.drawImage(Baraja.lienzoMini(e.bocadillo.carta), x + 5, y + 3); }
+      if (e.fiesta) for (let i = 0; i < 12; i++) { const v = t / 420 + i * .6, R = 20 + i % 3 * 7; if (Math.floor(t / 110 + i * 3) % 4 < 2) { const a = mx + 29 + Math.cos(v) * R, b = my - 26 + Math.sin(v) * R * .6; caja(g, '#ffffff', a - 1, b, 3, 1); caja(g, '#ffffff', a, b - 1, 1, 3); caja(g, ['#ffd21a', '#ff4d8d', '#18bfd0'][i % 3], a, b); } }
+      if (e.tomate !== undefined && e.tomate < 1) { const k = e.tomate, x = 190 - k * 132, y = 90 - Math.sin(k * Math.PI * .72) * 62; caja(g, NEGRO, x - 4, y - 4, 9, 9); caja(g, '#ff4d3a', x - 3, y - 3, 7, 7); caja(g, '#ff9d8a', x - 2, y - 2, 2, 2); caja(g, '#1fa055', x - 1, y - 4, 3, 1); } else if (e.tomate >= 1) { const x = px + 19, y = SUELO - 26; for (const [a, b, w, h] of [[-5, -3, 10, 6], [-3, -5, 6, 10], [-8, -1, 2, 2], [6, -4, 2, 2], [4, 5, 2, 3], [-6, 5, 2, 2]]) caja(g, '#ff4d3a', x + a, y + b, w, h); caja(g, '#ff9d8a', x - 2, y - 2, 2, 2); }
+      /* candilejas */
+      for (let x = 14; x < W; x += 24) { caja(g, NEGRO, x - 5, H - 6, 11, 6); caja(g, '#c98a00', x - 4, H - 5, 9, 5); caja(g, '#ffd21a', x - 4, H - 5, 9, 1); caja(g, '#fffbe0', x - 2, H - 4, 5, 2); }
+    } };
+  }
+  return { monta, W, H, mago, conejo, MAGOS };
+})();
+</script>
+<script>
+/* Sonido sintetizado y ya mezclado: cada ruido se calcula entero una vez y suena como una sola grabación (sin chasquidos en el móvil). */
+const Sonido = (() => {
+  let ctx = null, maestro = null, mudo = false; const vivas = new Set(), banco = new Map(), hz = (m) => 440 * Math.pow(2, (m - 69) / 12), TOPE = .55;
+  function tono(s, R, t, f, vol, partes, sube = .003) {
+    for (const [k, v, dur] of partes) { if (f * k > Math.min(9500, R * .45)) continue; const q = Math.round(t * R), n = Math.min(s.length - q, Math.round(dur * R)), a = Math.max(1, Math.round(sube * R)), w = 2 * Math.PI * f * k / R; for (let i = 0; i < n; i++) s[q + i] += Math.sin(w * i) * v * vol * Math.min(1, i / a) * Math.exp(-5 * i / n) * Math.min(1, (n - i) / (R * .006)); }
+  }
+  function roce(s, R, t, dur, f, vol) { const q = Math.round(t * R), n = Math.min(s.length - q, Math.round(dur * R)), a = 2 * Math.PI * f / R; let b = 0, l = 0, z = 1234567; for (let i = 0; i < n; i++) { z = (z * 1103515245 + 12345) % 2147483648; const x = z / 1073741824 - 1, h = x - l - 1.1 * b; b += Math.min(.9, a) * h; l += Math.min(.9, a) * b; s[q + i] += b * vol * Math.min(1, i / (R * .002)) * Math.exp(-4.5 * i / n) * Math.min(1, (n - i) / (R * .006)); } }
+  /* onda cuadrada suave (8 bits) */
+  function ocho(s, R, t, m, dur, vol) { const q = Math.round(t * R), n = Math.round(dur * R * .94); for (let k = 1; k <= 9 && hz(m) * k < 7000; k += 2) { const w = 2 * Math.PI * hz(m) * k / R, v = vol / k; for (let i = 0; i < n && q + i < s.length; i++) s[q + i] += Math.sin(w * i) * v * Math.min(1, i / (R * .006), (n - i) / (R * .025)) * (1 - .3 * i / n); } }
+  /* trombón: sierra suave que resbala y tiembla */
+  function trombon(s, R, t, m0, m1, dur, vol, temblor) { const q = Math.round(t * R), n = Math.round(dur * R); let f = 0, l = 0; for (let i = 0; i < n && q + i < s.length; i++) { const u = i / n, m = m0 + (m1 - m0) * u + (temblor ? Math.sin(2 * Math.PI * 6 * i / R) * .45 * u : 0); f += 2 * Math.PI * hz(m) / R; let x = 0; for (let k = 1; k <= 7; k++) x += Math.sin(f * k) / k; l += .22 * (x - l); s[q + i] += l * vol * Math.min(1, i / (R * .035), (n - i) / (R * .05)); } }
+  const ANDAR = [60, 62, 64, 65, 67, 69, 71, 72], HACE = {
+    /* naipe sobre la mesa */
+    carta: [.16, (s, R) => { roce(s, R, 0, .035, 2400, .5); roce(s, R, .03, .07, 700, .45); }],
+    /* redoble de tambor que crece y platillo */
+    redoble: [1.15, (s, R) => { for (let i = 0; i < 17; i++) { const t = i * .042; roce(s, R, t, .035, 520 + (i % 2) * 90, .4 + i * .04); tono(s, R, t, 128, .08 + i * .009, [[1, 1, .03]]); } roce(s, R, .74, .34, 2900, .2); }],
+    acierto: [.9, (s, R) => [72, 76, 79, 84].forEach((m, i) => tono(s, R, i * .075, hz(m), .22, [[1, 1, .45], [2.01, .3, .28], [3.02, .12, .14]]))],
+    toque: [.1, (s, R) => tono(s, R, 0, 1400, .25, [[1, 1, .05]])],
+    /* sin salida: chasquido y trombón triste */
+    fallo: [2.6, (s, R) => { roce(s, R, 0, .06, 1800, .6); trombon(s, R, .2, 58, 58, .34, .34); trombon(s, R, .6, 57, 57, .34, .34); trombon(s, R, 1.0, 56, 56, .34, .34); trombon(s, R, 1.4, 55, 52, 1.1, .36, true); }],
+    /* fanfarria corta de 8 bits */
+    gana: [3.2, (s, R) => { const p = .11; for (const [i, m, d] of [[0, 72, 1], [1, 72, 1], [2, 72, 1], [3, 72, 3], [6, 68, 3], [9, 70, 3], [12, 72, 2], [14, 70, 1], [15, 72, 9]]) ocho(s, R, i * p, m, d * p, .17); for (const [i, m, d] of [[3, 64, 3], [6, 60, 3], [9, 62, 3], [15, 67, 9], [15, 64, 9]]) ocho(s, R, i * p, m, d * p, .08); for (const [i, m, d] of [[0, 48, 3], [3, 53, 3], [6, 56, 3], [9, 58, 3], [12, 55, 3], [15, 48, 9]]) ocho(s, R, i * p, m, d * p, .13); }]
+  };
+  ANDAR.forEach((m, i) => { HACE['p' + i] = [.3, (s, R) => { roce(s, R, 0, .06, 900, .28); tono(s, R, .005, hz(m), .25, [[1, 1, .24], [2, .25, .14], [3, .08, .07]]); }]; });
+  function calcula(n, R) { const k = n + R; if (banco.has(k)) return banco.get(k); const [d, f] = HACE[n], s = new Float32Array(Math.ceil(d * R)); f(s, R); let pico = 0; for (const x of s) pico = Math.max(pico, Math.abs(x)); if (pico > TOPE) for (let i = 0; i < s.length; i++) s[i] *= TOPE / pico; for (let i = 0, z = Math.round(.01 * R); i < z; i++) s[s.length - 1 - i] *= i / z; banco.set(k, s); return s; }
+  function abre() { if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; try { ctx = new C({ latencyHint: 'interactive' }); } catch (e) { return null; } maestro = ctx.createGain(); maestro.gain.value = mudo ? 0 : 1; maestro.connect(ctx.destination); setTimeout(() => { calcula('gana', ctx.sampleRate); calcula('fallo', ctx.sampleRate); }, 400); } if (ctx.state !== 'running') ctx.resume().catch(() => {}); return ctx; }
+  function suena(n) {
+    if (mudo || !abre()) return; if (n === 'gana' || n === 'fallo' || vivas.size > 2) para(); const m = calcula(n, ctx.sampleRate), b = ctx.createBuffer(1, m.length, ctx.sampleRate); b.getChannelData(0).set(m);
+    const s = ctx.createBufferSource(), g = ctx.createGain(), v = { s, g }; s.buffer = b; s.connect(g); g.connect(maestro); vivas.add(v); s.onended = () => { g.disconnect(); vivas.delete(v); }; s.start(ctx.currentTime + .01); Sonido.ultimo = n;
+  }
+  function para() { for (const { s, g } of vivas) { g.gain.setTargetAtTime(0, ctx.currentTime, .012); s.stop(ctx.currentTime + .08); } vivas.clear(); }
+  function silencia(v) { mudo = v; if (maestro) maestro.gain.setTargetAtTime(v ? 0 : 1, ctx.currentTime, .02); if (v) para(); }
+  return { suena, para, silencia, calcula, HACE, ultimo: '' };
+})();
+</script>
+<script>
+/* Papelillos a pantalla completa. */
+const Papelillos = (() => {
+  const c = document.createElement('canvas'); c.className = 'papel'; c.setAttribute('aria-hidden', 'true'); document.body.append(c); const g = c.getContext('2d');
+  const mide = () => { c.width = innerWidth; c.height = innerHeight; }; mide(); addEventListener('resize', mide);
+  const COL = ['#ff4d5e', '#ffd21a', '#18bfd0', '#3f74ff', '#ff8f1f', '#a855f7', '#35c759', '#ffffff', '#ff4d8d']; let v = [], anda = false;
+  const uno = (x, y, vx, vy) => { const s = Math.random() < .17; v.push({ x, y, vx, vy, c: COL[Math.floor(Math.random() * COL.length)], f: Math.random() * 6, w: s ? 3 : 5 + Math.random() * 5, l: s ? 26 + Math.random() * 30 : 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .25 }); };
+  function cuadro() {
+    g.clearRect(0, 0, c.width, c.height);
+    v = v.filter((t) => { t.vy += .22; t.vx *= .985; if (t.vy > 3.2) t.vy *= .93; t.f += .17; t.r += t.vr; t.x += t.vx + Math.sin(t.f * .4) * .9; t.y += t.vy;
+      g.save(); g.translate(Math.round(t.x), Math.round(t.y)); g.rotate(t.r); g.fillStyle = t.c; const w = Math.max(1, Math.abs(Math.cos(t.f)) * t.w); g.fillRect(-w / 2, 0, w, t.l); g.restore(); return t.y < c.height + 40; });
+    if (v.length) requestAnimationFrame(cuadro); else { anda = false; g.clearRect(0, 0, c.width, c.height); }
+  }
+  function salva(k) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const w = innerWidth, h = innerHeight; for (let i = 0; i < 90 * k; i++) { uno(0, h, 3 + Math.random() * 10, -(10 + Math.random() * 13)); uno(w, h, -(3 + Math.random() * 10), -(10 + Math.random() * 13)); }
+    if (!anda) { anda = true; requestAnimationFrame(cuadro); }
+  }
+  return { salva, limpia: () => { v = []; } };
+})();
+</script>
+<script>
+/* La partida: tres maneras de jugar con el mismo truco (mago, ayudante y fila). */
+(() => {
+  const $ = (s) => document.querySelector(s), lee = (k, d) => { try { const v = localStorage.getItem('truco.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, guarda = (k, v) => { try { localStorage.setItem('truco.' + k, JSON.stringify(v)); } catch (e) {} };
+  const TODOS = NIVELES.grupos.flatMap((g, i) => g.niveles.map((n) => ({ ...n, tono: i }))), { COD, PALOS, K, V, P, con, nombre } = Motor, ORD = (n) => n + '.ª';
+  let hechos = lee('hechos', {}); if (!hechos || typeof hechos !== 'object') hechos = {};
+  let J = null, S = null, tab = null, giro = 0; /* giro: cambia al cargar otra sala, para que no lleguen avisos viejos */
+  const msg = (t, clase) => { const m = $('#msg'); m.innerHTML = '<span>' + t + '</span>'; m.className = 'msg ' + (clase || ''); };
+  const carta = (m, w) => '<img class="c" alt="' + nombre(m) + (m > 47 ? ', del revés' : '') + '" src="' + Baraja.grande(m) + '" draggable="false">', mini = (m) => '<img class="m" alt="' + nombre(m) + (m > 47 ? ', del revés' : '') + '" src="' + Baraja.mini(m) + '" draggable="false">', dado = (n) => '<img class="d" alt="' + n + '" src="' + Baraja.dado(n) + '" draggable="false">';
+  const mayus = (t) => t[0].toUpperCase() + t.slice(1), espera = (ms, f) => { const g = giro; setTimeout(() => { if (g === giro) f(); }, ms); };
+  const RED = 750;
+
+  const hoy = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+  function cargaPuzle(nivel, clave, idx, titulo) {
+    giro++; Sonido.para(); suelta(); J = { nivel, clave, idx, titulo, tipo: nivel.tipo, C: COD[nivel.cod], fallos: 0, pistas: 0, fin: false, ocupado: false };
+    if (J.tipo === 'mago') Object.assign(J, { vistos: nivel.ej.slice(), extras: nivel.mas.slice(), cola: nivel.pre.slice(), aciertos: 0, sel: null, palo: P(J.C.mazo[0]), resuelto: false }), J.actual = J.cola.shift();
+    else { const n = J.tipo === 'fila' ? nivel.cartas.length : J.C.ve; J.huecos = Array(n).fill(null); J.fijos = new Set(); J.dichas = new Set(); if (nivel.clavo) { J.huecos[nivel.clavo[0]] = nivel.clavo[1]; J.fijos.add(nivel.clavo[0]); } }
+    S = { mago: TEXTOS[nivel.cod] && Escena.MAGOS[nivel.cod] ? nivel.cod : 'casa', cara: 'q', conejo: 'q', sube: 0, carta: 0, que: { tipo: J.C.dado ? 'dado' : 'carta' }, tapada: true, cuantas: J.tipo === 'ayudante' ? nivel.cartas.length - 4 : 1, bocadillo: null, fiesta: false, tomate: 0 };
+    tab = Escena.monta($('#sala'), nivel.tono || 0); $('#gana').hidden = true; $('#mandos').hidden = false; $('#nombre').textContent = titulo; msg(nivel.nota || { ayudante: nivel.clavo ? 'Hay ' + (nivel.cartas.length - 4) + ' en el sombrero y una carta clavada en la mesa.' : 'Con las mismas cuatro cartas, cambiando el orden, el mago tiene que adivinar todas las del sombrero.', fila: 'Ordénalas para que cada ' + ['', '', '', 'tres', 'cuatro'][J.C.ve] + ' cartas seguidas anuncien la siguiente.' }[J.tipo] || '');
+    ajusta(); marca(); mesa();
+  }
+  function cargaNivel(i) { i = Math.max(0, Math.min(TODOS.length - 1, i)); guarda('ultimo', i); cargaPuzle(TODOS[i], 'n' + (i + 1), i, (i + 1) + '. ' + TODOS[i].nombre); history.replaceState(null, '', '?n=' + (i + 1)); }
+  const extra = (i) => ({ ...NIVELES.extra[i], tono: i % 4 }), tituloExtra = (i, t) => t + ': ' + (NIVELES.extra[i].tipo === 'fila' ? 'fila de ' + NIVELES.extra[i].cartas.length : NIVELES.extra[i].cartas.length - 4 + ' en el sombrero');
+  function cargaDia() { const d = hoy(), i = d % NIVELES.extra.length; cargaPuzle(extra(i), 'd' + d, -1, tituloExtra(i, 'Función del día')); history.replaceState(null, '', '?dia'); }
+  function cargaAzar() { let i = Math.floor(Math.random() * NIVELES.extra.length); if (J && J.clave === 'x' + i) i = (i + 1) % NIVELES.extra.length; cargaPuzle(extra(i), 'x' + i, -1, tituloExtra(i, 'Al azar')); history.replaceState(null, '', '?a=' + i); }
+
+  /* ---------- rótulos ---------- */
+  function marca() {
+    const l = [], n = J.nivel, C = J.C;
+    if (J.tipo === 'mago') { $('#cuenta').textContent = 'Aciertos: ' + J.aciertos + ' de ' + n.aciertos; const p = [...new Set(C.mazo.map(P))].map((p) => PALOS[p]), m = Math.max(...C.mazo.map(V)) + 1; l.push(['🃏 ' + (C.mazo.length === 48 ? 'Baraja entera' : mayus(p.length > 1 ? p.slice(0, -1).join(', ') + ' y ' + p[p.length - 1] : p[0]) + ', del 1 al ' + m), '#e4dcff']); }
+    else if (J.tipo === 'ayudante') { const m = n.cartas.length - 4; $('#cuenta').textContent = m > 1 ? 'Adivinadas: ' + J.dichas.size + ' de ' + m : ''; l.push(['🎩 ' + (m === 1 ? 'Una' : ['', '', 'Dos', 'Tres'][m]) + ' en el sombrero', '#e4dcff']); }
+    else { $('#cuenta').textContent = 'Puestas: ' + J.huecos.filter((x) => x !== null).length + ' de ' + J.huecos.length; l.push(['🃏 Cada ' + ['', '', '', 'tres', 'cuatro'][C.ve] + ' anuncian la siguiente', '#e4dcff']); }
+    l.push([J.fallos ? '🍅 Fallos: ' + J.fallos : '★★★ sin fallos', J.fallos ? '#ffc0cf' : '#fff0a0']); $('#senales').innerHTML = l.map(([t, c]) => '<span style="--c:' + c + '">' + t + '</span>').join('');
+    $('#bRep').disabled = J.fin; $('#bPista').disabled = J.fin || J.ocupado || J.resuelto;
+    for (const b of document.querySelectorAll('#niveles [data-i]')) { const i = +b.dataset.i, e = hechos['n' + (i + 1)] || 0; b.className = 'px ' + (e ? 'ok ' : '') + (i === J.idx ? 'act' : ''); b.setAttribute('data-e', '★'.repeat(e)); } $('#bDia').classList.toggle('act', J.clave[0] === 'd');
+  }
+
+  /* ---------- lo que hay sobre la mesa ---------- */
+  const fila = (m, h, cl) => '<div class="ej ' + (cl || '') + '">' + m.map(mini).join('') + '<i>▸</i>' + (h === null ? '<img class="m" alt="tapada" src="' + Baraja.dorsoMini() + '">' : J.C.dado ? dado(h) : mini(h)) + '</div>';
+  function elector(mazo, palo, sel, fuera) { const p = [...new Set(mazo.map(P))]; return (p.length > 1 ? '<div class="palos">' + p.map((x) => '<button class="px' + (x === palo ? ' act' : '') + '" data-palo="' + x + '"><img alt="" src="' + Baraja.urlPalo(x) + '"><span>' + mayus(PALOS[x]) + '</span></button>').join('') + '</div>' : '') + '<div class="valores">' + mazo.filter((c) => P(c) === palo).map((c) => '<button data-carta="' + c + '"' + (fuera.includes(c) ? ' disabled' : '') + (c === sel ? ' class="act"' : '') + '>' + mini(c) + '</button>').join('') + '</div>'; }
+  function mesa() {
+    const n = J.nivel, C = J.C, M = $('#mesa'), Q = $('#cuaderno'); Q.classList.toggle('conregla', J.tipo !== 'mago'); Q.setAttribute('aria-label', J.tipo === 'mago' ? 'Funciones anteriores' : 'La regla');
+    if (J.tipo === 'mago') {
+      Q.hidden = false; Q.innerHTML = '<h3>Funciones anteriores</h3><div class="ejs n' + C.ve + '">' + J.vistos.map((m, i) => fila(m, C.lee(m), i >= n.ej.length && i === J.vistos.length - 1 ? 'nueva' : '')).join('') + '</div>' + (J.extras.length && !J.fin ? '<button class="px" id="bOtra">Ver otra función <small>(' + (J.extras.length === 1 ? 'queda 1' : 'quedan ' + J.extras.length) + ')</small></button>' : '');
+      if (J.extras.length && !J.fin) $('#bOtra').onclick = () => { J.vistos.push(J.extras.shift()); Sonido.suena('carta'); mesa(); };
+      const h = C.lee(J.actual), q = J.sel === null ? '' : C.dado ? '¡Es un ' + J.sel + '!' : '¡Es ' + con(J.sel) + '!';
+      M.innerHTML = '<h3>El conejo te enseña</h3><div class="vista">' + J.actual.map((m) => carta(m)).join('') + '</div>' + (J.fin ? '' : J.resuelto ? '<button class="px gordo" id="bSig">Siguiente función</button>' : '<h3>¿Qué ' + (C.dado ? 'número ha salido en el dado' : 'carta hay en el sombrero') + '?</h3>' + (C.dado ? '<div class="dados">' + [1, 2, 3, 4, 5, 6].map((d) => '<button data-dado="' + d + '" class="' + (d === J.sel ? 'act' : '') + '">' + dado(d) + '</button>').join('') + '</div>' : elector(C.mazo, J.palo, J.sel, J.actual.map(K))) + '<button class="px gordo" id="bDi"' + (J.sel === null || J.ocupado ? ' disabled' : '') + '>' + (q || (C.dado ? 'Elige un número' : 'Elige una carta')) + '</button>');
+      if ($('#bDi')) $('#bDi').onclick = responde; if ($('#bSig')) $('#bSig').onclick = siguiente; void h;
+    } else {
+      Q.hidden = false; Q.innerHTML = '<details class="regla" id="regla"' + (J.regla ? ' open' : '') + '><summary>' + (n.cod === 'gran' ? 'La regla del gran truco' : 'La regla del truco de «Tres cartas»') + '</summary>' + (sabida(n.cod) ? '' : '<p class="aviso">Si prefieres descubrirla tú, juega antes «' + (n.cod === 'gran' ? 'El gran truco' : 'Tres cartas') + '».</p>') + '<p>' + TEXTOS[n.cod].regla + '</p></details>'; const libres = n.cartas.filter((c) => !J.huecos.includes(c)), lleno = J.huecos.every((x) => x !== null), ay = J.tipo === 'ayudante';
+      const hueco = (x, i) => '<div class="hueco' + (J.fijos.has(i) ? ' fijo' : '') + (J.mal === i ? ' mal' : '') + (J.bien > i ? ' bien' : '') + '" data-hueco="' + i + '"><small>' + (i + 1) + '</small>' + (x === null ? '' : '<button class="k" data-k="' + x + '"' + (J.fijos.has(i) ? ' disabled' : '') + '>' + carta(x) + '</button>') + '</div>';
+      M.innerHTML = '<h3>' + (ay ? 'Lo que enseñas al mago, en orden' : 'La fila, de izquierda a derecha y de arriba abajo') + '</h3><div class="huecos v' + C.ve + '">' + J.huecos.map(hueco).join('') + '</div><h3>' + (ay ? '🎩 Lo que se queda en el sombrero' : 'Por colocar') + '</h3><div class="bandeja" id="bandeja">' + libres.map((c) => '<button class="k' + (J.dichas.has(c) ? ' dicha' : '') + '" data-k="' + c + '">' + carta(c) + '</button>').join('') + (libres.length ? '' : '<span class="fino">Todas puestas.</span>') + '</div>' + (J.fin ? '' : '<button class="px gordo" id="bDi"' + (lleno && !J.ocupado ? '' : ' disabled') + '>' + (ay ? '¡Que adivine el mago!' : '¡Que pase la fila!') + '</button>');
+      if ($('#bDi')) $('#bDi').onclick = ay ? enseña : pasa; $('#regla').addEventListener('toggle', (e) => { J.regla = e.target.open; });
+    }
+  }
+  const sabida = (cod) => TODOS.some((n, i) => n.tipo === 'mago' && n.cod === cod && hechos['n' + (i + 1)]);
+
+  /* ---------- hacer de mago ---------- */
+  $('#mesa').addEventListener('click', (e) => { if (!J || J.tipo !== 'mago' || J.ocupado || J.resuelto || J.fin) return; const b = e.target.closest('button'); if (!b) return; if (b.dataset.palo !== undefined) { J.palo = +b.dataset.palo; J.sel = null; S.bocadillo = null; } else if (b.dataset.carta !== undefined) { J.sel = +b.dataset.carta; S.bocadillo = { carta: J.sel }; } else if (b.dataset.dado) { J.sel = +b.dataset.dado; S.bocadillo = { dado: J.sel }; } else return; S.cara = 'd'; Sonido.suena('toque'); mesa(); });
+  function responde() {
+    if (J.sel === null || J.ocupado) return; J.ocupado = true; const h = J.C.lee(J.actual), ok = h === J.sel; msg('…'); Sonido.suena('redoble'); marca(); mesa();
+    espera(RED, () => { J.ocupado = false; J.resuelto = true; J.vistos.push(J.actual); S.que = { tipo: J.C.dado ? 'dado' : 'carta', v: h }; S.tapada = false; S.sube = 1; const q = J.C.dado ? 'un ' + h : con(h);
+      if (ok) { J.aciertos++; S.cara = 'v'; S.conejo = 'v'; S.fiesta = true; if (J.aciertos === J.nivel.aciertos) return gana(); Sonido.suena('acierto'); msg('¡Sí! Era ' + q + '. ' + (J.nivel.aciertos - J.aciertos === 1 ? 'Falta un acierto.' : 'Faltan ' + (J.nivel.aciertos - J.aciertos) + ' aciertos.')); } else { falla(); msg('No. Era ' + q + '. Queda apuntada en las funciones anteriores.', 'mal'); }
+      marca(); mesa(); });
+  }
+  function siguiente() { if (!J.resuelto || J.fin) return; J.actual = J.cola.shift() || inventa(); J.sel = null; J.resuelto = false; descansa(); msg('Otra función. ¿Qué hay ahora en el sombrero?'); Sonido.suena('carta'); marca(); mesa(); }
+  function inventa() { for (;;) { const m = J.C.mazo.slice().sort(() => Math.random() - .5).slice(0, J.C.ve + (J.C.dado ? 0 : 1)), l = Motor.mensajes(J.nivel.cod, m), x = l[Math.floor(Math.random() * l.length)]; if (x && x[0].join() !== J.actual.join()) return x[0]; } }
+  function descansa() { Object.assign(S, { cara: 'q', conejo: 'q', sube: 0, tapada: true, bocadillo: null, fiesta: false, tomate: 0 }); S.carta = 0; }
+  function falla() { J.fallos++; S.cara = 'x'; S.conejo = 'x'; S.fiesta = false; S.tomate = performance.now(); Sonido.suena('fallo'); }
+
+  /* ---------- hacer de ayudante ---------- */
+  function enseña() {
+    if (J.ocupado || J.huecos.includes(null)) return; J.ocupado = true; descansa(); S.cara = 'd'; msg('El mago mira las cuatro cartas…'); Sonido.suena('redoble'); marca(); mesa();
+    espera(RED, () => { J.ocupado = false; const x = J.C.lee(J.huecos), resto = J.nivel.cartas.filter((c) => !J.huecos.includes(c)); S.bocadillo = { carta: x };
+      if (resto.includes(x)) { const ya = J.dichas.has(x); J.dichas.add(x); S.cuantas = Math.max(1, resto.length - J.dichas.size + 1); S.que = { tipo: 'carta', v: x }; S.tapada = false; S.sube = 1; S.cara = 'v'; S.conejo = 'v'; S.fiesta = true; if (J.dichas.size === resto.length) return gana(); Sonido.suena('acierto'); msg(ya ? 'Esa ya la había adivinado. Busca otro orden para la que falta.' : '¡' + mayus(con(x)) + '! Ahora cambia el orden de las cuatro para que adivine ' + (resto.length - J.dichas.size === 1 ? 'la otra.' : 'las otras.')); }
+      else { falla(); msg('El mago dice «' + con(x) + '». ' + (J.huecos.includes(x) ? '¡Pero si está en la mesa!' : 'Esa no está en el sombrero.'), 'mal'); }
+      marca(); mesa(); });
+  }
+  /* ---------- la fila ---------- */
+  function pasa() {
+    if (J.ocupado || J.huecos.includes(null)) return; J.ocupado = true; J.mal = -1; J.bien = J.C.ve; descansa(); S.cara = 'd'; msg('Pasa la fila…'); marca(); mesa(); const f = Motor.falla(J.nivel.cod, J.huecos), fin = f < 0 ? J.huecos.length : f; let i = J.C.ve;
+    (function paso() { espera(i === J.C.ve ? 350 : 260, () => { if (i < fin) { S.bocadillo = { carta: J.huecos[i] }; i++; J.bien = i; Sonido.suena('p' + i % 8); mesa(); return paso(); } J.ocupado = false; if (f < 0) { S.cara = 'v'; S.conejo = 'v'; S.fiesta = true; S.que = { tipo: 'carta', v: J.huecos[J.huecos.length - 1] }; S.tapada = false; S.sube = 1; return gana(); } const x = J.C.lee(J.huecos.slice(f - J.C.ve, f)); J.mal = f; S.bocadillo = { carta: x }; falla(); msg('En la ' + ORD(f + 1) + ' el mago esperaba ' + con(x) + '.', 'mal'); marca(); mesa(); }); })();
+  }
+  /* ---------- colocar cartas: tocar o arrastrar ---------- */
+  function cambia() { const q = J.tipo === 'ayudante' ? J.huecos.filter((x) => x !== null).sort().join() : ''; J.mal = -1; J.bien = 0; if (J.tipo === 'ayudante' && J.dichas.size && J.huecos.every((x) => x !== null) && q !== J.cuatro) { J.dichas.clear(); S.cuantas = J.nivel.cartas.length - 4; msg('Has cambiado las cuatro cartas: hay que volver a empezar con las del sombrero.', 'mal'); } if (J.tipo === 'ayudante' && J.huecos.every((x) => x !== null)) J.cuatro = q; if (S.tapada === false || S.bocadillo) descansa(); Sonido.suena('carta'); marca(); mesa(); }
+  function pon(c, i) { if (J.ocupado || J.fin || J.fijos.has(i)) return; const de = J.huecos.indexOf(c); if (de === i || J.fijos.has(de)) return; const otra = J.huecos[i]; J.huecos[i] = c; if (de >= 0) J.huecos[de] = otra; cambia(); }
+  function quita(c) { if (J.ocupado || J.fin) return; const i = J.huecos.indexOf(c); if (i < 0 || J.fijos.has(i)) return; J.huecos[i] = null; cambia(); }
+  function toca(c) { if (J.huecos.includes(c)) return quita(c); const i = J.huecos.indexOf(null); if (i >= 0) pon(c, i); else msg('No quedan huecos. Toca una de las de arriba para devolverla.', ''); }
+  let mano = null; function suelta() { if (mano && mano.g) mano.g.remove(); if (mano && mano.b) mano.b.classList.remove('va'); mano = null; }
+  $('#mesa').addEventListener('pointerdown', (e) => { const b = e.target.closest('.k'); if (!b || b.disabled || !J || J.tipo === 'mago' || J.ocupado || J.fin || (e.button && e.pointerType === 'mouse')) return; e.preventDefault(); suelta(); mano = { id: e.pointerId, c: +b.dataset.k, x: e.clientX, y: e.clientY, b }; });
+  addEventListener('pointermove', (e) => { if (!mano || e.pointerId !== mano.id) return; const dx = e.clientX - mano.x, dy = e.clientY - mano.y; if (!mano.g) { if (Math.hypot(dx, dy) < 7) return; const r = mano.b.getBoundingClientRect(); mano.g = mano.b.cloneNode(true); mano.g.className = 'k fantasma'; mano.g.style.left = r.left + 'px'; mano.g.style.top = r.top + 'px'; mano.g.style.width = r.width + 'px'; document.body.append(mano.g); mano.b.classList.add('va'); } mano.g.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; });
+  addEventListener('pointerup', (e) => { if (!mano || e.pointerId !== mano.id) return; const { c, g } = mano; suelta(); if (!g) return toca(c); const en = document.elementFromPoint(e.clientX, e.clientY), h = en && en.closest('[data-hueco]'); if (h) pon(c, +h.dataset.hueco); else quita(c); });
+  addEventListener('pointercancel', suelta); $('#mesa').addEventListener('click', (e) => { const b = e.target.closest('.k'); if (b && e.detail === 0 && !b.disabled) { const c = b.dataset.k; toca(+c); const f = document.querySelector('.k[data-k="' + c + '"]'); if (f) f.focus(); } });
+
+  /* ---------- pistas ---------- */
+  function pista() {
+    if (!J || J.fin || J.ocupado || J.resuelto) return; J.pistas++; Sonido.suena('toque'); const n = J.nivel, T = TEXTOS[n.cod], di = (t) => msg('💡 ' + t, 'pista');
+    if (J.tipo === 'mago') return di(J.pistas <= 2 ? T.pistas[J.pistas - 1] : T.regla);
+    if (J.tipo === 'fila') { if (J.pistas === 1) return di('La ' + ORD(J.C.ve + 1) + ' es del mismo palo que la 1.ª, la ' + ORD(J.C.ve + 2) + ' que la 2.ª, y así siempre: cada columna es de un solo palo.'); const i = n.sol.findIndex((_, i) => !J.fijos.has(i)); if (i < 0) return di('Ya están todas en su sitio.'); clava(i, n.sol[i]); return di('La ' + ORD(i + 1) + ' de la fila es ' + con(n.sol[i]) + '.'); }
+    const s = n.sol, resto = n.cartas.filter((c) => !s.cuatro.includes(c)); if (J.pistas === 1) return di(resto.length > 1 ? 'Cada carta del sombrero necesita, entre las cuatro, una de su palo que esté de 1 a 6 pasos por detrás.' : 'La escondida necesita, entre las cuatro, una de su palo que esté de 1 a 6 pasos por detrás.');
+    if (J.pistas - 2 < resto.length) return di(mayus(con(resto[J.pistas - 2])) + ' se queda en el sombrero.');
+    const meta = resto.find((c) => !J.dichas.has(c)), orden = s.ordenes[meta][0], q = J.pistas - 2 - resto.length; if (q % 2 === 0) { const k = orden[0]; return di('Para que adivine ' + con(meta) + ', la primera tiene que ser ' + con(k) + '.'); } return di('Para que adivine ' + con(meta) + ', enseña: ' + orden.map(nombre).join(', ') + '.');
+  }
+  function clava(i, c) { const de = J.huecos.indexOf(c), otra = J.huecos[i]; if (de !== i) { J.huecos[i] = c; if (de >= 0) J.huecos[de] = otra; } J.fijos.add(i); J.mal = -1; J.bien = 0; marca(); mesa(); }
+
+  /* ---------- final ---------- */
+  function gana() {
+    J.fin = true; let e = J.fallos === 0 ? 3 : J.fallos <= 2 ? 2 : 1; if (J.pistas) e = Math.min(e, 2); hechos[J.clave] = Math.max(hechos[J.clave] || 0, e); guarda('hechos', hechos); const final = J, sig = J.idx >= 0 && J.idx < TODOS.length - 1; msg(''); marca(); mesa(); Sonido.suena('gana'); Papelillos.salva(1); espera(900, () => Papelillos.salva(.6)); $('#mandos').hidden = true; const g = $('#gana'); g.hidden = false;
+    g.innerHTML = '<h3>¡Bravo!</h3><p class="estrellas">' + '★'.repeat(e) + '<i>' + '★'.repeat(3 - e) + '</i></p>' + (J.tipo === 'mago' ? '<p>Código descubierto.</p><div class="asi">' + TEXTOS[J.nivel.cod].regla + '</div>' : '<p>' + (J.tipo === 'fila' ? 'La fila entera se anuncia sola.' : J.nivel.cartas.length > 5 ? 'Las mismas cuatro cartas y las ha adivinado todas.' : 'El mago la ha adivinado gracias a ti.') + '</p>') + (J.pistas ? '<p class="est">Con pistas, dos estrellas como mucho.</p>' : '') + '<div class="bot">' + (sig ? '<button class="px" id="gSig">Siguiente</button>' : '<button class="px" id="gAzar">Otra al azar</button>') + '<button class="px" id="gRep">Repetir</button></div>';
+    if (sig) $('#gSig').onclick = () => { cargaNivel(J.idx + 1); arriba(); }; else $('#gAzar').onclick = () => { cargaAzar(); arriba(); }; $('#gRep').onclick = () => { repite(final); arriba(); }; espera(250, () => g.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+  }
+  const arriba = () => scrollTo({ top: 0, behavior: 'smooth' }), repite = (j) => cargaPuzle(j.nivel, j.clave, j.idx, j.titulo);
+
+  /* ---------- tamaños ---------- */
+  const entero = (px, arte) => { const d = devicePixelRatio || 1, k = Math.floor(px * d / arte) / d; return k > 0 ? k * arte : px; };
+  function ajusta() {
+    if (!J) return; const total = $('.arriba').clientWidth, dos = getComputedStyle($('.arriba')).display === 'grid', an = dos ? total * .58 : total - 8; let w = entero(an, 200); if (w < an * .86) w = Math.floor(an); $('#sala').style.width = w + 'px'; $('.arriba').style.setProperty('--izq', w + 8 + 'px'); $('#sala').style.height = Math.round(w * .48) + 'px';
+    const util = (dos ? total - w - 20 : total) - 40, C = J.C.ve, largas = J.tipo === 'fila' && J.huecos.length > 8, tope = largas ? 58 : 78; $('#mesa').style.setProperty('--w', Math.max(entero(Math.min(tope, (util - 8 * Math.max(C, 4)) / Math.max(C, 4)), 38), 48) + 'px'); const chica = Math.min(48, (util - 30) / 6 - 6); document.documentElement.style.setProperty('--m', Math.max(entero(chica, 19), 28) + 'px');
+  }
+  addEventListener('resize', ajusta);
+
+  /* ---------- «Cómo se juega»: el ejemplo ---------- */
+  const DEMO = [['Baraja de tres cartas: el 1, el 2 y el 3 de oros. Alguien del público coge dos sin que el mago las vea.', [1, 2], ''], ['El conejo mete una en el sombrero, el 3, y <b>enseña la otra</b>, el 2.', [1], -1], ['El mago mira el 2 y dice: «¡El 3 de oros!». ¿Magia? No. El mago y el conejo tienen <b>un código</b>.', [1], 2], ['Otra función. El conejo enseña el 1 y en el sombrero está el 2.', [0], 1], ['Y otra: el conejo enseña el 3. Con lo que has visto, <b>¿qué hay en el sombrero?</b>', [2], -1], ['¡El 1! El código era «la siguiente». Y los números dan la vuelta, <b>como en un reloj</b>: tras el más alto viene el 1.', [2], 0]];
+  let paso = 0; function demo() { const [t, l, h] = DEMO[paso]; $('#ejemplo').innerHTML = l.map((c) => carta(c)).join('') + (h === '' ? '' : '<i>▸</i><span class="chis">🎩</span>' + (h < 0 ? '<img class="c" alt="tapada" src="' + Baraja.dorso() + '">' : carta(h))); $('#cuento').innerHTML = t; $('#bPaso').textContent = paso === DEMO.length - 1 ? 'Otra vez' : 'Siguiente ▶'; }
+  $('#bPaso').onclick = () => { paso = (paso + 1) % DEMO.length; Sonido.suena('carta'); demo(); };
+
+  /* ---------- el truco en casa: el teléfono hace de mago ---------- */
+  const H = { l: [], palo: 0, de40: lee('de40', true), dice: null };
+  function casa() {
+    const mazo = Motor.TODA.filter((c) => !H.de40 || Motor.DE40.includes(V(c))); $('#cCasa').innerHTML = '<div class="tipo"><button class="px' + (H.de40 ? ' act' : '') + '" data-b="40">Baraja de 40</button><button class="px' + (H.de40 ? '' : ' act') + '" data-b="48">Baraja de 48</button></div><div class="vista">' + [0, 1, 2, 3].map((i) => (H.l[i] === undefined ? '<span class="vacio">' + (i + 1) + '</span>' : carta(H.l[i]))).join('') + '</div>' + (H.dice !== null ? '<p class="dice">' + (H.dice === -1 ? '…' : 'La carta escondida es<br><b>' + con(H.dice) + '</b>') + '</p>' + (H.dice === -1 ? '' : '<div class="vista">' + carta(H.dice) + '</div>') : H.l.length < 4 ? '<h3>¿Cuál es la ' + (H.l.length + 1) + '.ª que enseñas?</h3>' + elector(mazo, H.palo, null, H.l) : '') + '<div class="bot"><button class="px" data-b="atras"' + (H.l.length ? '' : ' disabled') + '>↶ Borrar la última</button><button class="px" data-b="nada"' + (H.l.length ? '' : ' disabled') + '>⟲ Otra función</button></div>';
+  }
+  $('#cCasa').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || H.dice === -1) return; const q = b.dataset.b; if (q === '40' || q === '48') { H.de40 = q === '40'; guarda('de40', H.de40); H.l = []; H.dice = null; } else if (q === 'atras') { H.l.pop(); H.dice = null; } else if (q === 'nada') { H.l = []; H.dice = null; } else if (b.dataset.palo !== undefined) H.palo = +b.dataset.palo; else if (b.dataset.carta !== undefined) { H.l.push(+b.dataset.carta); if (H.l.length === 4) { H.dice = -1; Sonido.suena('redoble'); setTimeout(() => { if (H.l.length === 4) { H.dice = Motor.casa(H.l, H.de40); Sonido.suena('acierto'); casa(); } }, RED + 250); } else Sonido.suena('carta'); } casa(); });
+  $('#reglaCasa').innerHTML = TEXTOS.gran.regla.replace('como en «El dado»', 'según el orden en que las pones');
+
+  /* ---------- lista ---------- */
+  function montaNiveles() {
+    let i = 0; $('#niveles').innerHTML = '<div class="grupos">' + NIVELES.grupos.map((g) => '<div class="grupo" style="--c:' + g.fondo + ';--k:' + g.tono + '"><h3>' + g.nombre + ' <small>' + g.lema + '</small></h3><div>' + g.niveles.map((n) => '<button class="px" title="' + n.nombre + '" data-i="' + i + '">' + (++i) + '</button>').join('') + '</div></div>').join('') + '</div><div class="extra"><button class="px" id="bDia">📅 La función del día</button><button class="px" id="bAzar">🎲 Función al azar</button></div>';
+    $('#niveles').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i !== undefined) cargaNivel(+b.dataset.i); else if (b.id === 'bDia') cargaDia(); else cargaAzar(); arriba(); };
+  }
+  $('#bRep').onclick = () => { if (J && !J.fin) { repite(J); Sonido.suena('carta'); } }; $('#bPista').onclick = pista;
+  let mudo = !!lee('mudo', false); const son = () => { $('#bSon').textContent = mudo ? '🔇' : '🔊'; $('#bSon').setAttribute('aria-label', mudo ? 'Activar el sonido' : 'Quitar el sonido'); Sonido.silencia(mudo); };
+  $('#bSon').onclick = () => { mudo = !mudo; guarda('mudo', mudo); son(); if (!mudo) Sonido.suena('toque'); };
+  $('#bAyuda').onclick = () => { const c = $('#como'); c.open = true; c.scrollIntoView({ behavior: 'smooth' }); }; $('#bJugar').onclick = () => { $('#como').open = false; arriba(); };
+  $('#titulo').innerHTML = 'El truco de las cinco cartas'.split(' ').map((p, i) => '<span>' + [...p].map((l, j) => '<b style="color:' + ['#ff4d8d', '#ffb300', '#19b36b', '#18bfd0', '#3f74ff', '#a855f7'][(i * 2 + j) % 6] + '">' + l + '</b>').join('') + '</span>').join('');
+  montaNiveles(); demo(); casa(); son();
+  const q = new URLSearchParams(location.search); if (q.has('dia')) cargaDia(); else if (q.has('a') && NIVELES.extra[+q.get('a')]) { const i = +q.get('a'); cargaPuzle(extra(i), 'x' + i, -1, tituloExtra(i, 'Al azar')); } else cargaNivel(q.has('n') ? (+q.get('n') || 1) - 1 : lee('ultimo', 0) || 0);
+  let ultimo = 0; (function cuadro(t) { if (t - ultimo > 45) { ultimo = t; S.carta += Math.max(-.2, Math.min(.2, S.sube - S.carta)); const k = S.tomate ? (t - S.tomate) / 420 : undefined; tab.pinta({ ...S, t, cara: S.tomate && k < 1 ? 'q' : S.cara, tomate: k }); } requestAnimationFrame(cuadro); })(performance.now());
+  window.__truco = { get estado() { return { tipo: J.tipo, clave: J.clave, fin: J.fin, ocupado: J.ocupado, resuelto: !!J.resuelto, aciertos: J.aciertos, fallos: J.fallos, pistas: J.pistas, actual: J.actual, sel: J.sel, huecos: J.huecos, dichas: J.dichas && [...J.dichas], mal: J.mal }; }, get nivel() { return J.nivel; }, carga: cargaNivel, total: TODOS.length };
+})();
+</script>
+</body>
+</html>
